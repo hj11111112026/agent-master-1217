@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chenguang Agent Platform · Conceptual ER</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1648px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1648px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ER · Conceptual model</p>
+    <h1>Chenguang Agent Platform · Conceptual ER</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1648 1232" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-conceptual-title er-conceptual-desc">
+        <title id="er-conceptual-title">Chenguang Agent Platform · Conceptual ER</title>
+        <desc id="er-conceptual-desc">Conceptual entity-relationship model of the Chenguang Agent Platform: 13 entities across access control, model providers, agents, prompts, knowledge base and tools, with M:N role and permission joins and 1:N ownership relations.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+<rect x="40" y="80" width="368" height="632" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="56" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ACCESS CONTROL</text>
+        <rect x="440" y="80" width="368" height="500" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="456" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MODELS</text>
+        <rect x="440" y="620" width="368" height="224" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="456" y="640" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">TOOLS</text>
+        <rect x="840" y="80" width="368" height="980" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="856" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">AGENT &amp; PROMPT</text>
+        <rect x="1240" y="80" width="368" height="792" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="0.8" stroke-dasharray="4,4"/>
+        <text x="1256" y="100" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">KNOWLEDGE RAG</text>
+        <path d="M 224 280 L 224 352" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 224 484 L 224 556" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 624 280 L 624 352" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 784 454 L 816 454 Q 824 454 824 446 L 824 222 Q 824 214 832 214 L 864 214" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 1024 316 L 1024 388" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 1024 796 L 1024 868" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 1424 316 L 1424 388" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 1424 592 L 1424 664" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <path d="M 1264 214 L 1232 214 Q 1224 214 1224 222 L 1224 748 Q 1224 756 1232 756 L 1264 756" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <rect x="232" y="284" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="242" y="293" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">M</text>
+        <rect x="232.0" y="308" width="64" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="264" y="317" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em" text-anchor="middle">user_roles</text>
+        <rect x="232" y="334" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="242" y="343" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="232" y="492" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="242" y="501" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">M</text>
+        <rect x="232.0" y="516" width="96" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="280" y="525" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em" text-anchor="middle">role_permissions</text>
+        <rect x="232" y="540" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="242" y="549" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="632" y="286" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="642" y="295" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">1</text>
+        <rect x="632" y="334" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="642" y="343" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="786.0" y="436" width="32" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="802" y="445" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em" text-anchor="middle">0..1</text>
+        <rect x="834" y="196" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="844" y="205" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="1032" y="322" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1042" y="331" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">1</text>
+        <rect x="1032" y="370" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1042" y="379" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="1032" y="802" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1042" y="811" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">1</text>
+        <rect x="1032" y="850" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1042" y="859" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="1432" y="322" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1442" y="331" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">1</text>
+        <rect x="1432" y="370" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1442" y="379" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="1432" y="598" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1442" y="607" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">1</text>
+        <rect x="1432" y="646" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1442" y="655" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="1232" y="222" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1242" y="231" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">1</text>
+        <rect x="1232" y="722" width="20" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="1242" y="731" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600" letter-spacing="0.06em" text-anchor="middle">N</text>
+        <rect x="64" y="112" width="320" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="64" y="112" width="320" height="168" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="64" y="112" width="320" height="40" rx="6" fill="rgba(191,69,32,0.10)" stroke="none"/>
+        <rect x="64" y="144" width="320" height="8" fill="rgba(191,69,32,0.10)" stroke="none"/>
+        <line x1="64" y1="152" x2="384" y2="152" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+        <text x="80" y="128" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="80" y="144" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">User</text>
+        <text x="80" y="172" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="368" y="172" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="80" y="190" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">username</text>
+        <text x="368" y="190" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">unique</text>
+        <text x="80" y="208" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">email</text>
+        <text x="368" y="208" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">unique</text>
+        <text x="80" y="226" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_active</text>
+        <text x="368" y="226" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bool</text>
+        <text x="80" y="244" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_superuser</text>
+        <text x="368" y="244" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bool</text>
+        <text x="80" y="262" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">last_login</text>
+        <text x="368" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">datetime?</text>
+        <rect x="64" y="352" width="320" height="132" rx="6" fill="#f5f5f5"/>
+        <rect x="64" y="352" width="320" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="64" y="352" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="64" y="384" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="64" y1="392" x2="384" y2="392" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="80" y="368" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="80" y="384" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Role</text>
+        <text x="80" y="412" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="368" y="412" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="80" y="430" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">code</text>
+        <text x="368" y="430" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">unique</text>
+        <text x="80" y="448" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="368" y="448" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="80" y="466" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">description</text>
+        <text x="368" y="466" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text?</text>
+        <rect x="64" y="556" width="320" height="132" rx="6" fill="#f5f5f5"/>
+        <rect x="64" y="556" width="320" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="64" y="556" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="64" y="588" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="64" y1="596" x2="384" y2="596" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="80" y="572" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="80" y="588" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Permission</text>
+        <text x="80" y="616" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="368" y="616" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="80" y="634" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">code</text>
+        <text x="368" y="634" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">unique</text>
+        <text x="80" y="652" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="368" y="652" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="80" y="670" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">description</text>
+        <text x="368" y="670" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text?</text>
+        <rect x="464" y="112" width="320" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="464" y="112" width="320" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="464" y="112" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="464" y="144" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="464" y1="152" x2="784" y2="152" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="480" y="128" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="480" y="144" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">ModelProvider</text>
+        <text x="480" y="172" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="768" y="172" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="480" y="190" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="768" y="190" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="480" y="208" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">type</text>
+        <text x="768" y="208" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="480" y="226" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status</text>
+        <text x="768" y="226" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="480" y="244" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">endpoint</text>
+        <text x="768" y="244" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">url</text>
+        <text x="480" y="262" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">api_key</text>
+        <text x="768" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">secret?</text>
+        <rect x="464" y="352" width="320" height="204" rx="6" fill="#f5f5f5"/>
+        <rect x="464" y="352" width="320" height="204" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="464" y="352" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="464" y="384" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="464" y1="392" x2="784" y2="392" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="480" y="368" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="480" y="384" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">LLMModel</text>
+        <text x="480" y="412" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="768" y="412" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="480" y="430" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="768" y="430" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="480" y="448" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">model_id</text>
+        <text x="768" y="448" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">unique</text>
+        <text x="480" y="466" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ provider_id</text>
+        <text x="768" y="466" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">fk</text>
+        <text x="480" y="484" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">context_length</text>
+        <text x="768" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="480" y="502" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">input_price</text>
+        <text x="768" y="502" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">decimal</text>
+        <text x="480" y="520" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">output_price</text>
+        <text x="768" y="520" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">decimal</text>
+        <text x="480" y="538" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_default</text>
+        <text x="768" y="538" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bool</text>
+        <rect x="464" y="652" width="320" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="464" y="652" width="320" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="464" y="652" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="464" y="684" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="464" y1="692" x2="784" y2="692" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="480" y="668" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="480" y="684" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Tool</text>
+        <text x="480" y="712" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="768" y="712" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="480" y="730" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="768" y="730" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">unique</text>
+        <text x="480" y="748" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">type</text>
+        <text x="768" y="748" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="480" y="766" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status</text>
+        <text x="768" y="766" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="480" y="784" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">call_count_7d</text>
+        <text x="768" y="784" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="480" y="802" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">success_rate</text>
+        <text x="768" y="802" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">decimal</text>
+        <rect x="864" y="112" width="320" height="204" rx="6" fill="#f5f5f5"/>
+        <rect x="864" y="112" width="320" height="204" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <rect x="864" y="112" width="320" height="40" rx="6" fill="rgba(191,69,32,0.10)" stroke="none"/>
+        <rect x="864" y="144" width="320" height="8" fill="rgba(191,69,32,0.10)" stroke="none"/>
+        <line x1="864" y1="152" x2="1184" y2="152" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+        <text x="880" y="128" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="880" y="144" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Agent</text>
+        <text x="880" y="172" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="1168" y="172" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="880" y="190" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="1168" y="190" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="880" y="208" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">type</text>
+        <text x="1168" y="208" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="880" y="226" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status</text>
+        <text x="1168" y="226" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="880" y="244" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ model_id</text>
+        <text x="1168" y="244" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">fk?</text>
+        <text x="880" y="262" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">version</text>
+        <text x="1168" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">semver</text>
+        <text x="880" y="280" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">success_rate</text>
+        <text x="1168" y="280" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">decimal</text>
+        <text x="880" y="298" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">call_count_7d</text>
+        <text x="1168" y="298" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <rect x="864" y="388" width="320" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="864" y="388" width="320" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="864" y="388" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="864" y="420" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="864" y1="428" x2="1184" y2="428" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="880" y="404" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="880" y="420" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">AgentVersion</text>
+        <text x="880" y="448" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="1168" y="448" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="880" y="466" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ agent_id</text>
+        <text x="1168" y="466" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">fk</text>
+        <text x="880" y="484" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">version</text>
+        <text x="1168" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">semver</text>
+        <text x="880" y="502" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_current</text>
+        <text x="1168" y="502" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bool</text>
+        <text x="880" y="520" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">changelog</text>
+        <text x="1168" y="520" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text?</text>
+        <text x="880" y="538" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">published_at</text>
+        <text x="1168" y="538" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">datetime?</text>
+        <rect x="864" y="628" width="320" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="864" y="628" width="320" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="864" y="628" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="864" y="660" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="864" y1="668" x2="1184" y2="668" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="880" y="644" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="880" y="660" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Prompt</text>
+        <text x="880" y="688" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="1168" y="688" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="880" y="706" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="1168" y="706" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="880" y="724" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">category</text>
+        <text x="1168" y="724" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="880" y="742" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">version</text>
+        <text x="1168" y="742" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">semver</text>
+        <text x="880" y="760" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status</text>
+        <text x="1168" y="760" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="880" y="778" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">created_by</text>
+        <text x="1168" y="778" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text?</text>
+        <rect x="864" y="868" width="320" height="168" rx="6" fill="#f5f5f5"/>
+        <rect x="864" y="868" width="320" height="168" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="864" y="868" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="864" y="900" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="864" y1="908" x2="1184" y2="908" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="880" y="884" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="880" y="900" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">PromptVersion</text>
+        <text x="880" y="928" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="1168" y="928" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="880" y="946" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ prompt_id</text>
+        <text x="1168" y="946" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">fk</text>
+        <text x="880" y="964" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">version</text>
+        <text x="1168" y="964" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">semver</text>
+        <text x="880" y="982" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">is_current</text>
+        <text x="1168" y="982" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bool</text>
+        <text x="880" y="1000" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">changelog</text>
+        <text x="1168" y="1000" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text?</text>
+        <text x="880" y="1018" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">published_at</text>
+        <text x="1168" y="1018" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">datetime?</text>
+        <rect x="1264" y="112" width="320" height="204" rx="6" fill="#f5f5f5"/>
+        <rect x="1264" y="112" width="320" height="204" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1264" y="112" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="1264" y="144" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="1264" y1="152" x2="1584" y2="152" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1280" y="128" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="1280" y="144" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">KnowledgeBase</text>
+        <text x="1280" y="172" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="1568" y="172" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="1280" y="190" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">name</text>
+        <text x="1568" y="190" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="1280" y="208" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status</text>
+        <text x="1568" y="208" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="1280" y="226" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">document_count</text>
+        <text x="1568" y="226" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="1280" y="244" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">segment_count</text>
+        <text x="1568" y="244" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="1280" y="262" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">chunk_method</text>
+        <text x="1568" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="1280" y="280" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">retrieval_strategy</text>
+        <text x="1568" y="280" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="1280" y="298" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">top_k</text>
+        <text x="1568" y="298" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <rect x="1264" y="388" width="320" height="204" rx="6" fill="#f5f5f5"/>
+        <rect x="1264" y="388" width="320" height="204" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1264" y="388" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="1264" y="420" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="1264" y1="428" x2="1584" y2="428" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1280" y="404" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="1280" y="420" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Document</text>
+        <text x="1280" y="448" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="1568" y="448" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="1280" y="466" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ knowledge_base_id</text>
+        <text x="1568" y="466" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">fk</text>
+        <text x="1280" y="484" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">file_name</text>
+        <text x="1568" y="484" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text</text>
+        <text x="1280" y="502" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">file_type</text>
+        <text x="1568" y="502" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="1280" y="520" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">status</text>
+        <text x="1568" y="520" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">enum</text>
+        <text x="1280" y="538" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">segment_count</text>
+        <text x="1568" y="538" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="1280" y="556" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">word_count</text>
+        <text x="1568" y="556" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="1280" y="574" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">minio_path</text>
+        <text x="1568" y="574" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">text?</text>
+        <rect x="1264" y="664" width="320" height="184" rx="6" fill="#f5f5f5"/>
+        <rect x="1264" y="664" width="320" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="1264" y="664" width="320" height="40" rx="6" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <rect x="1264" y="696" width="320" height="8" fill="rgba(45,49,66,0.04)" stroke="none"/>
+        <line x1="1264" y1="704" x2="1584" y2="704" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="1280" y="680" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">ENTITY</text>
+        <text x="1280" y="696" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', system-ui, sans-serif">Segment</text>
+        <text x="1280" y="724" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace"># id</text>
+        <text x="1568" y="724" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">bigint</text>
+        <text x="1280" y="742" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ knowledge_base_id</text>
+        <text x="1568" y="742" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">fk</text>
+        <text x="1280" y="760" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">→ document_id</text>
+        <text x="1568" y="760" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">fk</text>
+        <text x="1280" y="778" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">position</text>
+        <text x="1568" y="778" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="1280" y="796" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">word_count</text>
+        <text x="1568" y="796" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="1280" y="814" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">token_count</text>
+        <text x="1568" y="814" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <text x="1280" y="832" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace">hit_count</text>
+        <text x="1568" y="832" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="end">int</text>
+        <line x1="40" y1="1084" x2="1608" y2="1084" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="40" y="1120" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="1140" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="60" y="1150" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Focal entity</text>
+        <rect x="160.8" y="1140" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="180.8" y="1150" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Entity</text>
+        <text x="249.20000000000002" y="1150" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">#</text>
+        <text x="271.20000000000005" y="1150" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Primary key</text>
+        <text x="371.8" y="1150" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">→</text>
+        <text x="393.8" y="1150" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Foreign key</text>
+        <text x="494.4" y="1150" fill="#2d3142" font-size="10" font-family="'Geist Mono', ui-monospace, monospace" font-weight="600">M:N</text>
+        <text x="516.4" y="1150" fill="#4f5d75" font-size="9" font-family="'Geist', system-ui, sans-serif">Cardinality</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
