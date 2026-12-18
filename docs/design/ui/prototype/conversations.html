@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话日志 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="conversations" data-crumb="对话日志">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">对话日志</h1>
+            <p class="page-sub">查看 Agent 的每一次对话：轮次、Token 消耗、耗时与用户满意度，点开可追踪完整调用链路。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：导出当前筛选结果为 CSV" data-toast-type="ok"><i data-icon="download"></i>导出 CSV</button>
+            <button class="btn btn-primary" type="button" data-toast="原型演示：刷新对话日志" data-toast-type="ok"><i data-icon="refresh"></i>刷新</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label"><i data-icon="message"></i>今日对话数</div><div class="kpi-value">12,847</div><div class="kpi-foot"><span class="delta up">▲ 12.5%</span><span>较昨日</span></div></div>
+          <div class="kpi"><div class="kpi-label"><i data-icon="checkCircle"></i>完成率</div><div class="kpi-value">96.8<small>%</small></div><div class="kpi-foot"><span>失败 102 次 · 进行中 309 次</span></div></div>
+          <div class="kpi"><div class="kpi-label"><i data-icon="clock"></i>平均轮次</div><div class="kpi-value">6.2<small>轮</small></div><div class="kpi-foot"><span>平均耗时 45s</span></div></div>
+          <div class="kpi"><div class="kpi-label"><i data-icon="star"></i>平均满意度</div><div class="kpi-value">4.3<small>/ 5</small></div><div class="kpi-foot"><span>今日评价 1,284 条</span></div></div>
+        </div>
+
+        <div class="panel" data-list style="margin-bottom:0">
+          <div class="table-toolbar">
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">5</span></button>
+              <button class="tab" type="button" data-filter="completed">已完成 <span class="count">3</span></button>
+              <button class="tab" type="button" data-filter="active">进行中 <span class="count">1</span></button>
+              <button class="tab" type="button" data-filter="failed">失败 <span class="count">1</span></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索 Agent、用户、标签…" data-search aria-label="搜索对话">
+            </div>
+            <select class="select" aria-label="按 Agent 筛选">
+              <option>全部 Agent</option>
+              <option>智能客服 Agent</option>
+              <option>技术支持专家</option>
+              <option>销售顾问</option>
+              <option>数据分析师</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" type="button" data-toast="原型演示：按日期范围筛选"><i data-icon="calendar"></i>近 7 天</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>对话 ID</th>
+                  <th>Agent</th>
+                  <th>用户</th>
+                  <th>状态</th>
+                  <th class="right">轮次</th>
+                  <th class="right">Token</th>
+                  <th class="right">费用</th>
+                  <th class="right">耗时</th>
+                  <th>满意度</th>
+                  <th>标签</th>
+                  <th>开始时间</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="completed" data-href="conversation-detail.html">
+                  <td><span class="code-chip">conv-001</span></td>
+                  <td><span class="strong">智能客服助手</span></td>
+                  <td>张三</td>
+                  <td><span class="badge ok">已完成</span></td>
+                  <td class="right num">5</td>
+                  <td class="right num">1,234</td>
+                  <td class="right num">¥0.0234</td>
+                  <td class="right num">45s</td>
+                  <td><span style="color:var(--blue-600);letter-spacing:1px">★★★★★</span></td>
+                  <td><span class="tag">售后</span> <span class="tag">退款</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 10:30</td>
+                </tr>
+                <tr data-row data-status="completed" data-href="conversation-detail.html">
+                  <td><span class="code-chip">conv-002</span></td>
+                  <td><span class="strong">技术支持专家</span></td>
+                  <td>李四</td>
+                  <td><span class="badge ok">已完成</span></td>
+                  <td class="right num">8</td>
+                  <td class="right num">2,456</td>
+                  <td class="right num">¥0.0467</td>
+                  <td class="right num">120s</td>
+                  <td><span style="color:var(--blue-600);letter-spacing:1px">★★★★☆</span></td>
+                  <td><span class="tag">技术</span> <span class="tag">故障</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 09:15</td>
+                </tr>
+                <tr data-row data-status="active" data-href="conversation-detail.html">
+                  <td><span class="code-chip">conv-003</span></td>
+                  <td><span class="strong">销售顾问</span></td>
+                  <td>王五</td>
+                  <td><span class="badge info">进行中</span></td>
+                  <td class="right num">3</td>
+                  <td class="right num">876</td>
+                  <td class="right num">¥0.0167</td>
+                  <td class="right num">—</td>
+                  <td><span style="color:var(--faint)">—</span></td>
+                  <td><span class="tag">咨询</span> <span class="tag">产品</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 11:20</td>
+                </tr>
+                <tr data-row data-status="completed" data-href="conversation-detail.html">
+                  <td><span class="code-chip">conv-004</span></td>
+                  <td><span class="strong">智能客服助手</span></td>
+                  <td>赵六</td>
+                  <td><span class="badge ok">已完成</span></td>
+                  <td class="right num">12</td>
+                  <td class="right num">3,456</td>
+                  <td class="right num">¥0.0656</td>
+                  <td class="right num">180s</td>
+                  <td><span style="color:var(--blue-600);letter-spacing:1px">★★★☆☆</span></td>
+                  <td><span class="tag">投诉</span> <span class="tag">处理</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 08:45</td>
+                </tr>
+                <tr data-row data-status="failed" data-href="conversation-detail.html">
+                  <td><span class="code-chip">conv-005</span></td>
+                  <td><span class="strong">数据分析师</span></td>
+                  <td>孙七</td>
+                  <td><span class="badge bad">失败</span></td>
+                  <td class="right num">2</td>
+                  <td class="right num">456</td>
+                  <td class="right num">¥0.0087</td>
+                  <td class="right num">15s</td>
+                  <td><span style="color:var(--faint)">—</span></td>
+                  <td><span class="tag">数据</span> <span class="tag">分析</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 07:30</td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="11">
+                    <div class="empty">
+                      <i data-icon="search"></i>
+                      <div class="empty-title">没有匹配的对话</div>
+                      <div>调整关键词或状态筛选后重试。</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 12,847 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">5</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" data-toast="原型演示：切换到第 2 页">2</button>
+              <button type="button" data-toast="原型演示：切换到第 3 页">3</button>
+              <span class="gap">…</span>
+              <button type="button" data-toast="原型演示：跳转到末页">642</button>
+              <button type="button" aria-label="下一页"><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

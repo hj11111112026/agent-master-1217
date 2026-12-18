@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模型管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="models" data-crumb="模型管理">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">模型管理</h1>
+            <p class="page-sub">统一接入与管理大模型，按平台计价配置输入 / 输出价格，查看近 7 天调用与 Token 消耗。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <a class="btn btn-ghost" href="providers.html"><i data-icon="server"></i>供应商管理</a>
+            <button class="btn btn-primary" type="button" data-toast="原型演示：打开新增模型表单" data-toast-type="info"><i data-icon="plus"></i>新增模型</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label"><i data-icon="cpu"></i>已接入模型</div>
+            <div class="kpi-value">5<small>个</small></div>
+            <div class="kpi-foot"><span>覆盖 4 家供应商</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label"><i data-icon="server"></i>可用供应商</div>
+            <div class="kpi-value">4<small>家</small></div>
+            <div class="kpi-foot"><span>1 个禁用 · 2 个配置中</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label"><i data-icon="activity"></i>7 日总调用</div>
+            <div class="kpi-value">114,560</div>
+            <div class="kpi-foot"><span class="delta up">▲ 6.8%</span><span>较上周</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label"><i data-icon="layers"></i>7 日 Token 用量</div>
+            <div class="kpi-value">32.6<small>M</small></div>
+            <div class="kpi-foot"><span class="delta up">▲ 11.2%</span><span>较上周</span></div>
+          </div>
+        </div>
+
+        <div class="panel" data-list>
+          <div class="table-toolbar">
+            <div>
+              <div class="panel-title">已接入模型</div>
+              <div class="panel-sub">共 5 个模型，按 7 日调用量从高到低排列</div>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索模型名称…" data-search aria-label="搜索模型">
+            </div>
+            <select class="select" aria-label="按供应商筛选">
+              <option>全部供应商</option>
+              <option>OpenAI</option>
+              <option>Anthropic</option>
+              <option>阿里云</option>
+              <option>Azure OpenAI</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="min-width:220px">模型</th>
+                  <th>供应商</th>
+                  <th>能力</th>
+                  <th class="right">上下文长度</th>
+                  <th class="right">输入价格</th>
+                  <th class="right">输出价格</th>
+                  <th>状态</th>
+                  <th class="right">7 日调用</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="available" data-href="#">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile"><i data-icon="cpu"></i></span>
+                      <div><div class="strong">GPT-4 <span class="tag" style="margin-left:4px">默认</span></div><div class="sub" style="font-family:var(--font-mono)">gpt-4</div></div>
+                    </div>
+                  </td>
+                  <td>OpenAI</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">函数调用</span><span class="tag">视觉</span><span class="tag">流式</span></div></td>
+                  <td class="right num">8,192</td>
+                  <td class="right num">$0.03</td>
+                  <td class="right num">$0.06</td>
+                  <td><span class="badge ok">可用</span></td>
+                  <td class="right num">45,678</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：测试模型连通性">测试</a><a href="#" data-toast="原型演示：编辑模型">编辑</a><a href="#" data-toast="原型演示：更多操作">更多</a></div></td>
+                </tr>
+                <tr data-row data-status="available" data-href="#">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile navy"><i data-icon="cpu"></i></span>
+                      <div><div class="strong">GPT-3.5 Turbo</div><div class="sub" style="font-family:var(--font-mono)">gpt-3.5-turbo</div></div>
+                    </div>
+                  </td>
+                  <td>OpenAI</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">函数调用</span><span class="tag">流式</span></div></td>
+                  <td class="right num">16,385</td>
+                  <td class="right num">$0.0005</td>
+                  <td class="right num">$0.0015</td>
+                  <td><span class="badge ok">可用</span></td>
+                  <td class="right num">34,567</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：测试模型连通性">测试</a><a href="#" data-toast="原型演示：编辑模型">编辑</a><a href="#" data-toast="原型演示：更多操作">更多</a></div></td>
+                </tr>
+                <tr data-row data-status="available" data-href="#">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile navy"><i data-icon="cpu"></i></span>
+                      <div><div class="strong">GPT-4 Turbo</div><div class="sub" style="font-family:var(--font-mono)">gpt-4-turbo-preview</div></div>
+                    </div>
+                  </td>
+                  <td>OpenAI</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">函数调用</span><span class="tag">视觉</span><span class="tag">长上下文</span><span class="tag">流式</span></div></td>
+                  <td class="right num">128,000</td>
+                  <td class="right num">$0.01</td>
+                  <td class="right num">$0.03</td>
+                  <td><span class="badge ok">可用</span></td>
+                  <td class="right num">23,456</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：测试模型连通性">测试</a><a href="#" data-toast="原型演示：编辑模型">编辑</a><a href="#" data-toast="原型演示：更多操作">更多</a></div></td>
+                </tr>
+                <tr data-row data-status="available" data-href="#">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile teal"><i data-icon="cpu"></i></span>
+                      <div><div class="strong">Qwen-72B-Chat</div><div class="sub" style="font-family:var(--font-mono)">qwen-72b-chat</div></div>
+                    </div>
+                  </td>
+                  <td>阿里云</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">函数调用</span><span class="tag">流式</span></div></td>
+                  <td class="right num">32,768</td>
+                  <td class="right num">$0.008</td>
+                  <td class="right num">$0.008</td>
+                  <td><span class="badge ok">可用</span></td>
+                  <td class="right num">7,890</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：测试模型连通性">测试</a><a href="#" data-toast="原型演示：编辑模型">编辑</a><a href="#" data-toast="原型演示：更多操作">更多</a></div></td>
+                </tr>
+                <tr data-row data-status="unavailable" data-href="#">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile slate"><i data-icon="cpu"></i></span>
+                      <div><div class="strong">Claude 3 Opus</div><div class="sub" style="font-family:var(--font-mono)">claude-3-opus</div></div>
+                    </div>
+                  </td>
+                  <td>Anthropic</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">视觉</span><span class="tag">流式</span></div></td>
+                  <td class="right num">200,000</td>
+                  <td class="right num">$0.015</td>
+                  <td class="right num">$0.075</td>
+                  <td><span class="badge slate">不可用</span></td>
+                  <td class="right num">—</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：测试模型连通性">测试</a><a href="#" data-toast="原型演示：编辑模型">编辑</a><a href="#" data-toast="原型演示：更多操作">更多</a></div></td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="9">
+                    <div class="empty">
+                      <i data-icon="search"></i>
+                      <div class="empty-title">没有匹配的模型</div>
+                      <div>调整关键词后重试。</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 5 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">5</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" aria-label="下一页" disabled><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:0">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">7 日调用对比</div>
+              <div class="panel-sub">各模型近 7 天调用次数</div>
+            </div>
+            <div class="spacer"></div>
+            <span class="badge info no-dot">单位：次</span>
+          </div>
+          <div class="panel-body">
+            <div data-chart="bars" data-labels="GPT-4,GPT-3.5 Turbo,GPT-4 Turbo,Qwen-72B-Chat,Claude 3 Opus" data-values="45678,34567,23456,7890,0"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

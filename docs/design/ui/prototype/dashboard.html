@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工作台 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="dashboard" data-crumb="工作台">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <!-- 晨光横幅 -->
+        <section class="hero">
+          <svg class="hero-arcs" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+            <circle cx="210" cy="210" r="190" stroke="rgba(156,200,245,.16)" stroke-width="1"/>
+            <circle cx="210" cy="210" r="140" stroke="rgba(156,200,245,.22)" stroke-width="1"/>
+            <circle cx="210" cy="210" r="90" stroke="rgba(156,200,245,.3)" stroke-width="1"/>
+            <path d="M20 210a190 190 0 0 1 380 0" stroke="#8fc2f5" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+            <path d="M70 210a140 140 0 0 1 280 0" stroke="#8fc2f5" stroke-width="1.5" opacity=".5"/>
+            <circle cx="210" cy="20" r="4.5" fill="#b6d8fa"/>
+          </svg>
+          <div class="hero-copy">
+            <div class="hero-eyebrow">2026 年 12 月 18 日 · 星期五</div>
+            <h1>下午好，系统管理员</h1>
+            <p>平台运行稳定：8 个 Agent 在线，今日已处理 12,847 次调用，Token 用量 2.30M。</p>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="agents.html"><i data-icon="plus"></i>新建 Agent</a>
+              <a class="btn btn-ghost-navy" href="analytics.html"><i data-icon="chart"></i>查看运行报表</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="hero-metric">
+              <div class="v">99.8%</div>
+              <div class="l">平台可用性（近 30 天）</div>
+            </div>
+            <div class="hero-metric">
+              <div class="v">8<span style="font-size:14px;color:#9cc0e8;font-weight:500"> / 12</span></div>
+              <div class="l">在线 Agent</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI -->
+        <section class="kpi-grid" aria-label="核心指标">
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label"><i data-icon="activity"></i>今日调用量</div>
+                <div class="kpi-value">12,847</div>
+              </div>
+              <span class="spark" data-values="10234,11456,9876,12345,11234,13456,12847"></span>
+            </div>
+            <div class="kpi-foot"><span class="delta up">▲ 12.5%</span><span>较昨日</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label"><i data-icon="layers"></i>Token 用量</div>
+                <div class="kpi-value">2.30<small>M</small></div>
+              </div>
+              <span class="spark" data-values="1890000,2100000,1950000,2250000,2050000,2400000,2300000"></span>
+            </div>
+            <div class="kpi-foot"><span class="delta up">▲ 8.3%</span><span>较昨日</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label"><i data-icon="wallet"></i>今日费用</div>
+                <div class="kpi-value">¥1,234<small>.00</small></div>
+              </div>
+              <span class="spark" data-values="45.67,52.34,48.9,34.56,67.89,56.78,42.34" data-color="#1b5aa6"></span>
+            </div>
+            <div class="kpi-foot"><span class="delta up">▲ 5.2%</span><span>较昨日</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top">
+              <div>
+                <div class="kpi-label"><i data-icon="bot"></i>活跃 Agent</div>
+                <div class="kpi-value">8<small>/ 12</small></div>
+              </div>
+              <span class="spark" data-values="6,7,7,8,8,9,8" data-color="#0d9b74"></span>
+            </div>
+            <div class="kpi-foot"><span class="delta down">▼ 1</span><span>较昨日</span></div>
+          </div>
+        </section>
+
+        <!-- 趋势 + 资源 -->
+        <section class="chart-row">
+          <div class="panel" style="margin-bottom:0" data-trend-scope>
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">调用趋势</div>
+                <div class="panel-sub">近 7 天 · 每日调用量与 Token 消耗</div>
+              </div>
+              <div class="spacer"></div>
+              <div class="seg" role="tablist" aria-label="切换指标">
+                <button type="button" class="on" data-trend-toggle="main">调用量</button>
+                <button type="button" data-trend-toggle="alt">Token 用量</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div data-chart="trend"
+                   data-labels="12-12,12-13,12-14,12-15,12-16,12-17,12-18"
+                   data-values="10234,11456,9876,12345,11234,13456,12847"
+                   data-alt-values="1890000,2100000,1950000,2250000,2050000,2400000,2300000"></div>
+              <div class="legend" style="margin-top:10px">
+                <span><i style="background:#2470c8"></i>每日调用次数</span>
+                <span>峰值 13,456（12-17）</span>
+                <span>日均 11,910</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head">
+              <div class="panel-title">资源用量</div>
+              <div class="spacer"></div>
+              <a class="text-link" href="system-settings.html" style="font-size:12px">配额管理</a>
+            </div>
+            <div class="panel-body">
+              <div class="res-item">
+                <div class="res-head"><span>Token 月度配额</span><span class="val">780,000 / 1,000,000 tokens</span></div>
+                <div class="progress warn"><span style="width:78%"></span></div>
+              </div>
+              <div class="res-item">
+                <div class="res-head"><span>存储空间</span><span class="val">6.2 / 10 GB</span></div>
+                <div class="progress"><span style="width:62%"></span></div>
+              </div>
+              <div class="res-item">
+                <div class="res-head"><span>并发连接数</span><span class="val">40 / 100 个</span></div>
+                <div class="progress"><span style="width:40%"></span></div>
+              </div>
+              <div class="res-item">
+                <div class="res-head"><span>知识库数量</span><span class="val">5 / 20 个</span></div>
+                <div class="progress ok"><span style="width:25%"></span></div>
+              </div>
+              <div class="note" style="margin-top:14px">
+                <i data-icon="info"></i>
+                <span>Token 月度配额已使用 <b>78%</b>，预计本月剩余 13 天，按当前速度将在 12-27 接近上限。</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 排行 + 告警 -->
+        <section class="chart-row" style="margin-bottom:0">
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head">
+              <div class="panel-title">Agent 调用排行</div>
+              <div class="panel-sub">近 7 天</div>
+              <div class="spacer"></div>
+              <a class="text-link" href="agents.html" style="font-size:12.5px">查看全部 Agent</a>
+            </div>
+            <div class="panel-body flush">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th style="width:54px">排名</th>
+                      <th>Agent</th>
+                      <th class="right">调用次数</th>
+                      <th class="right">成功率</th>
+                      <th class="right">平均延迟</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-href="agent-detail.html">
+                      <td><span class="badge info no-dot" style="font-family:var(--font-num);padding:1px 7px">1</span></td>
+                      <td>
+                        <div class="name-cell">
+                          <span class="icon-tile"><i data-icon="bot"></i></span>
+                          <div><div class="strong">智能客服 Agent</div><div class="sub">conversation · v1.2</div></div>
+                        </div>
+                      </td>
+                      <td class="right num">12,847</td>
+                      <td class="right num">98.5%</td>
+                      <td class="right num">1.2s</td>
+                      <td class="right"><a class="text-link" href="agent-detail.html">详情</a></td>
+                    </tr>
+                    <tr data-href="agent-detail.html">
+                      <td><span class="badge info no-dot" style="font-family:var(--font-num);padding:1px 7px">2</span></td>
+                      <td>
+                        <div class="name-cell">
+                          <span class="icon-tile"><i data-icon="terminal"></i></span>
+                          <div><div class="strong">代码审查 Agent</div><div class="sub">tool · v2.0</div></div>
+                        </div>
+                      </td>
+                      <td class="right num">8,234</td>
+                      <td class="right num">97.1%</td>
+                      <td class="right num">3.5s</td>
+                      <td class="right"><a class="text-link" href="agent-detail.html">详情</a></td>
+                    </tr>
+                    <tr data-href="agent-detail.html">
+                      <td><span class="badge info no-dot" style="font-family:var(--font-num);padding:1px 7px">3</span></td>
+                      <td>
+                        <div class="name-cell">
+                          <span class="icon-tile teal"><i data-icon="chart"></i></span>
+                          <div><div class="strong">数据分析 Agent</div><div class="sub">analysis · v1.4</div></div>
+                        </div>
+                      </td>
+                      <td class="right num">5,632</td>
+                      <td class="right num">95.2%</td>
+                      <td class="right num">5.8s</td>
+                      <td class="right"><a class="text-link" href="agent-detail.html">详情</a></td>
+                    </tr>
+                    <tr data-href="agent-detail.html">
+                      <td><span class="badge info no-dot" style="font-family:var(--font-num);padding:1px 7px">4</span></td>
+                      <td>
+                        <div class="name-cell">
+                          <span class="icon-tile navy"><i data-icon="globe"></i></span>
+                          <div><div class="strong">翻译助手 Agent</div><div class="sub">conversation · v1.1</div></div>
+                        </div>
+                      </td>
+                      <td class="right num">4,521</td>
+                      <td class="right num">99.1%</td>
+                      <td class="right num">0.8s</td>
+                      <td class="right"><a class="text-link" href="agent-detail.html">详情</a></td>
+                    </tr>
+                    <tr data-href="agent-detail.html">
+                      <td><span class="badge info no-dot" style="font-family:var(--font-num);padding:1px 7px">5</span></td>
+                      <td>
+                        <div class="name-cell">
+                          <span class="icon-tile amber"><i data-icon="sparkles"></i></span>
+                          <div><div class="strong">内容生成 Agent</div><div class="sub">creative · v1.6</div></div>
+                        </div>
+                      </td>
+                      <td class="right num">3,876</td>
+                      <td class="right num">92.8%</td>
+                      <td class="right num">2.1s</td>
+                      <td class="right"><a class="text-link" href="agent-detail.html">详情</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head">
+              <div class="panel-title">实时告警</div>
+              <div class="spacer"></div>
+              <a class="text-link" href="system-alerts.html" style="font-size:12.5px">全部告警</a>
+            </div>
+            <div class="panel-body" style="padding-top:4px">
+              <div class="alert-list">
+                <div class="alert-item">
+                  <span class="badge warn">警告</span>
+                  <div class="body">
+                    <div class="msg">邮件处理 Agent 错误率超过 10%</div>
+                    <div class="meta">今日 14:32 · 持续 2 小时 · 当前 15.3%</div>
+                  </div>
+                </div>
+                <div class="alert-item">
+                  <span class="badge warn">警告</span>
+                  <div class="body">
+                    <div class="msg">Token 月度配额已使用 78%</div>
+                    <div class="meta">今日 13:15 · 预计月底超出预算</div>
+                  </div>
+                </div>
+                <div class="alert-item">
+                  <span class="badge info">信息</span>
+                  <div class="body">
+                    <div class="msg">产品文档知识库 RAG 索引更新完成</div>
+                    <div class="meta">今日 12:00 · 860 个分段 · 已自动处理</div>
+                  </div>
+                </div>
+                <div class="alert-item">
+                  <span class="badge bad">异常</span>
+                  <div class="body">
+                    <div class="msg">数据分析 Agent 连接模型超时</div>
+                    <div class="meta">今日 11:30 · 已恢复 · 超时 30s</div>
+                  </div>
+                </div>
+                <div class="alert-item">
+                  <span class="badge slate">已解决</span>
+                  <div class="body">
+                    <div class="msg">系统自动备份完成</div>
+                    <div class="meta">今日 10:45 · 备份大小 1.2 GB</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

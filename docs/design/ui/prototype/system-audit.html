@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>审计日志 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="system-audit" data-crumb="审计日志" data-crumb-parent="系统设置" data-crumb-parent-href="system-audit.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">审计日志</h1>
+            <p class="page-sub">记录平台内每一次关键操作：谁、在什么时候、对什么资源做了什么，用于合规追溯与问题排查。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：导出审计日志（CSV）" data-toast-type="ok"><i data-icon="download"></i>导出</button>
+            <button class="btn btn-primary" type="button" data-toast="原型演示：刷新审计日志" data-toast-type="ok"><i data-icon="refresh"></i>刷新</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">今日操作</div><div class="val">248</div></div>
+          <div class="stat"><div class="label">写操作占比</div><div class="val">36<small>%</small></div></div>
+          <div class="stat"><div class="label">涉及用户</div><div class="val">6<small>人</small></div></div>
+          <div class="stat"><div class="label">权限拒绝记录</div><div class="val" style="color:var(--warn-ink)">12<small>次</small></div></div>
+        </div>
+
+        <div class="panel" data-list style="margin-bottom:0">
+          <div class="table-toolbar">
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">12</span></button>
+              <button class="tab" type="button" data-filter="write">写操作 <span class="count">8</span></button>
+              <button class="tab" type="button" data-filter="auth">登录 / 登出 <span class="count">2</span></button>
+              <button class="tab" type="button" data-filter="denied">权限拒绝 <span class="count">2</span></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索用户、操作、详情…" data-search aria-label="搜索审计日志">
+            </div>
+            <select class="select" aria-label="按模块筛选">
+              <option>全部模块</option><option>Agent</option><option>模型</option><option>Prompt</option><option>知识库</option><option>工具</option><option>系统</option><option>用户</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" type="button" data-toast="原型演示：按日期范围筛选"><i data-icon="calendar"></i>今天</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th style="width:150px">时间</th><th>用户</th><th>操作</th><th>模块</th><th style="min-width:240px">详情</th><th>IP 地址</th></tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:32:15</td>
+                  <td><span class="strong">admin</span></td>
+                  <td><span class="badge info no-dot">创建</span></td>
+                  <td><span class="tag">Agent</span></td>
+                  <td>创建智能客服 Agent v1.2 并发布</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.15</td>
+                </tr>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:30:22</td>
+                  <td><span class="strong">张三</span></td>
+                  <td><span class="badge slate no-dot">编辑</span></td>
+                  <td><span class="tag">Prompt</span></td>
+                  <td>修改客服对话模板 v2.1 的系统提示词</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.32</td>
+                </tr>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:28:10</td>
+                  <td><span class="strong">admin</span></td>
+                  <td><span class="badge warn no-dot">删除</span></td>
+                  <td><span class="tag">知识库</span></td>
+                  <td>删除测试知识库「临时导入」</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.15</td>
+                </tr>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:25:33</td>
+                  <td><span class="strong">李四</span></td>
+                  <td><span class="badge info no-dot">发布</span></td>
+                  <td><span class="tag">Agent</span></td>
+                  <td>发布数据分析 Agent v2.1</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.41</td>
+                </tr>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:20:45</td>
+                  <td><span class="strong">admin</span></td>
+                  <td><span class="badge slate no-dot">配置</span></td>
+                  <td><span class="tag">系统</span></td>
+                  <td>调整 API 密钥「生产环境集成」限流策略</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.15</td>
+                </tr>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:15:00</td>
+                  <td><span class="strong">张三</span></td>
+                  <td><span class="badge info no-dot">上传</span></td>
+                  <td><span class="tag">知识库</span></td>
+                  <td>上传 3 个文档到产品文档知识库</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.32</td>
+                </tr>
+                <tr data-row data-status="auth">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 13:45:22</td>
+                  <td><span class="strong">admin</span></td>
+                  <td><span class="badge ok no-dot">登录</span></td>
+                  <td><span class="tag">系统</span></td>
+                  <td>登录成功（验证码 + 密码）</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.15</td>
+                </tr>
+                <tr data-row data-status="denied">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 11:20:08</td>
+                  <td><span class="strong">张三</span></td>
+                  <td><span class="badge warn no-dot">拒绝</span></td>
+                  <td><span class="tag">用户</span></td>
+                  <td>调用 GET /api/v1/users 返回业务码 403（缺少 user:list）</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.32</td>
+                </tr>
+                <tr data-row data-status="denied">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 11:18:40</td>
+                  <td><span class="strong">张三</span></td>
+                  <td><span class="badge warn no-dot">拒绝</span></td>
+                  <td><span class="tag">角色</span></td>
+                  <td>直接访问 /system/users 被路由守卫拦截（403 提示页）</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.32</td>
+                </tr>
+                <tr data-row data-status="auth">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 10:02:11</td>
+                  <td><span class="strong">张三</span></td>
+                  <td><span class="badge ok no-dot">登录</span></td>
+                  <td><span class="tag">系统</span></td>
+                  <td>登录成功（运营人员角色，32 个权限码）</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.32</td>
+                </tr>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 17:40:30</td>
+                  <td><span class="strong">admin</span></td>
+                  <td><span class="badge slate no-dot">配置</span></td>
+                  <td><span class="tag">用户</span></td>
+                  <td>为用户「李四」分配角色：运营人员</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.15</td>
+                </tr>
+                <tr data-row data-status="write">
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 16:12:05</td>
+                  <td><span class="strong">admin</span></td>
+                  <td><span class="badge info no-dot">创建</span></td>
+                  <td><span class="tag">工具</span></td>
+                  <td>注册自定义函数工具「库存查询」</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">10.0.1.15</td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="6"><div class="empty"><i data-icon="search"></i><div class="empty-title">没有匹配的审计记录</div><div>调整关键词或分类后重试。</div></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 248 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">12</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" data-toast="原型演示：切换到第 2 页">2</button>
+              <button type="button" data-toast="原型演示：切换到第 3 页">3</button>
+              <span class="gap">…</span>
+              <button type="button" data-toast="原型演示：跳转到末页">21</button>
+              <button type="button" aria-label="下一页"><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note info" style="margin-top:16px">
+          <i data-icon="info"></i>
+          <span><b>范围说明：</b>审计日志的持久化与检索后端尚未实现，本页为基于前端 Mock 数据的原型展示，接口规范将在后续版本补齐。</span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

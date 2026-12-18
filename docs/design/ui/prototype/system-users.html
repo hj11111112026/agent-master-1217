@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="system-users" data-crumb="用户管理" data-crumb-parent="系统设置" data-crumb-parent-href="system-users.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">用户管理</h1>
+            <p class="page-sub">管理平台账号、个人资料与角色分配，用户被移除角色后对应权限立即失效。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：导出用户列表" data-toast-type="ok"><i data-icon="download"></i>导出</button>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-user"><i data-icon="plus"></i>新建用户</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">用户总数</div><div class="val">6</div></div>
+          <div class="stat"><div class="label">管理员</div><div class="val">1<small>人</small></div></div>
+          <div class="stat"><div class="label">运营人员</div><div class="val">5<small>人</small></div></div>
+          <div class="stat"><div class="label">已禁用</div><div class="val" style="color:var(--muted)">1<small>人</small></div></div>
+        </div>
+
+        <div class="panel" data-list style="margin-bottom:0">
+          <div class="table-toolbar">
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">6</span></button>
+              <button class="tab" type="button" data-filter="admin">管理员 <span class="count">1</span></button>
+              <button class="tab" type="button" data-filter="operator">运营人员 <span class="count">5</span></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索用户名、邮箱…" data-search aria-label="搜索用户">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="min-width:220px">用户</th>
+                  <th>邮箱</th>
+                  <th>角色</th>
+                  <th>状态</th>
+                  <th>最近登录</th>
+                  <th>创建时间</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="admin">
+                  <td>
+                    <div class="name-cell">
+                      <span class="avatar sm" style="width:32px;height:32px;font-size:12px">管</span>
+                      <div><div class="strong">系统管理员</div><div class="sub" style="font-family:var(--font-mono)">admin</div></div>
+                    </div>
+                  </td>
+                  <td>admin@example.com</td>
+                  <td><span class="badge info no-dot">管理员</span></td>
+                  <td><span class="badge ok">启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:30</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-01-01</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-assign-role">分配角色</a><a href="#" data-toast="原型演示：编辑用户资料">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="operator">
+                  <td>
+                    <div class="name-cell">
+                      <span class="avatar sm" style="width:32px;height:32px;font-size:12px;background:linear-gradient(150deg,#6aabec,#2470c8)">张</span>
+                      <div><div class="strong">张三</div><div class="sub" style="font-family:var(--font-mono)">zhangsan</div></div>
+                    </div>
+                  </td>
+                  <td>zhangsan@example.com</td>
+                  <td><span class="tag">运营人员</span></td>
+                  <td><span class="badge ok">启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 13:12</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-03-12</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-assign-role">分配角色</a><a href="#" data-toast="原型演示：编辑用户资料">编辑</a><a href="#" data-toast="原型演示：已禁用该用户" data-toast-type="warn">禁用</a></div></td>
+                </tr>
+                <tr data-row data-status="operator">
+                  <td>
+                    <div class="name-cell">
+                      <span class="avatar sm" style="width:32px;height:32px;font-size:12px;background:linear-gradient(150deg,#6aabec,#2470c8)">李</span>
+                      <div><div class="strong">李四</div><div class="sub" style="font-family:var(--font-mono)">lisi</div></div>
+                    </div>
+                  </td>
+                  <td>lisi@example.com</td>
+                  <td><span class="tag">运营人员</span></td>
+                  <td><span class="badge ok">启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 10:40</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-04-02</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-assign-role">分配角色</a><a href="#" data-toast="原型演示：编辑用户资料">编辑</a><a href="#" data-toast="原型演示：已禁用该用户" data-toast-type="warn">禁用</a></div></td>
+                </tr>
+                <tr data-row data-status="operator">
+                  <td>
+                    <div class="name-cell">
+                      <span class="avatar sm" style="width:32px;height:32px;font-size:12px;background:linear-gradient(150deg,#6aabec,#2470c8)">王</span>
+                      <div><div class="strong">王五</div><div class="sub" style="font-family:var(--font-mono)">wangwu</div></div>
+                    </div>
+                  </td>
+                  <td>wangwu@example.com</td>
+                  <td><span class="tag">运营人员</span></td>
+                  <td><span class="badge ok">启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 18:22</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-05-18</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-assign-role">分配角色</a><a href="#" data-toast="原型演示：编辑用户资料">编辑</a><a href="#" data-toast="原型演示：已禁用该用户" data-toast-type="warn">禁用</a></div></td>
+                </tr>
+                <tr data-row data-status="operator">
+                  <td>
+                    <div class="name-cell">
+                      <span class="avatar sm" style="width:32px;height:32px;font-size:12px;background:linear-gradient(150deg,#6aabec,#2470c8)">赵</span>
+                      <div><div class="strong">赵六</div><div class="sub" style="font-family:var(--font-mono)">zhaoliu</div></div>
+                    </div>
+                  </td>
+                  <td>zhaoliu@example.com</td>
+                  <td><span class="tag">运营人员</span></td>
+                  <td><span class="badge ok">启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 09:05</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-06-09</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-assign-role">分配角色</a><a href="#" data-toast="原型演示：编辑用户资料">编辑</a><a href="#" data-toast="原型演示：已禁用该用户" data-toast-type="warn">禁用</a></div></td>
+                </tr>
+                <tr data-row data-status="operator">
+                  <td>
+                    <div class="name-cell">
+                      <span class="avatar sm" style="width:32px;height:32px;font-size:12px;background:var(--slate-bg);color:var(--slate-ink)">孙</span>
+                      <div><div class="strong">孙七</div><div class="sub" style="font-family:var(--font-mono)">sunqi</div></div>
+                    </div>
+                  </td>
+                  <td>sunqi@example.com</td>
+                  <td><span class="tag">运营人员</span></td>
+                  <td><span class="badge slate">已禁用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-10 09:00</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-08-21</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-assign-role">分配角色</a><a href="#" data-toast="原型演示：编辑用户资料">编辑</a><a href="#" data-toast="原型演示：已启用该用户" data-toast-type="ok">启用</a></div></td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="7">
+                    <div class="empty"><i data-icon="search"></i><div class="empty-title">没有匹配的用户</div><div>调整关键词或角色筛选后重试。</div></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 6 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">6</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" aria-label="下一页" disabled><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="note info" style="margin-top:16px">
+          <i data-icon="info"></i>
+          <span><b>RBAC 说明：</b>权限判定基于「用户 → 角色 → 权限码」，不读取 <span class="code-chip">is_superuser</span>；管理员与运营人员两个角色共 45 个权限码，详见 <a class="text-link" href="system-permissions.html">权限管理</a>。</span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-user" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>新建用户</h3>
+    <p>新用户创建后默认分配「运营人员」角色。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>用户名 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：zhouba"></div>
+        <div class="field"><label>显示名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：周八"></div>
+      </div>
+      <div class="field"><label>邮箱</label><input class="input" type="email" placeholder="name@example.com"></div>
+      <div class="field"><label>初始密码</label><input class="input" type="password" value="123456"></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="用户已创建（默认角色：运营人员）" data-toast-type="ok">创建用户</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-assign-role" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>分配角色 · 张三</h3>
+    <p>角色变更后权限立即生效，无需重新登录。</p>
+    <div class="check-grid" style="margin-top:14px;grid-template-columns:1fr">
+      <label class="check-item"><input type="checkbox" checked><span><b>运营人员</b><span class="sub"> · 32 个业务权限码，不可见系统设置</span></span></label>
+      <label class="check-item"><input type="checkbox"><span><b>管理员</b><span class="sub"> · 全部 45 个权限码</span></span></label>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="角色分配已保存，权限立即生效" data-toast-type="ok">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

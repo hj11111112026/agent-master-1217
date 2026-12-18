@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人信息 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="profile" data-crumb="个人信息">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">个人信息</h1>
+            <p class="page-sub">管理个人资料与登录密码，查看当前账户被授予的角色与权限码。</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="profile-head">
+            <span class="avatar xl">管</span>
+            <div style="flex:1;min-width:0">
+              <div class="profile-name">系统管理员</div>
+              <div class="profile-sub">admin · admin@example.com</div>
+              <div class="profile-tags">
+                <span class="badge info no-dot">管理员（admin）</span>
+                <span class="tag">45 个权限码</span>
+                <span class="badge ok">账户启用</span>
+              </div>
+            </div>
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：更换头像" data-toast-type="info"><i data-icon="upload"></i>更换头像</button>
+          </div>
+        </div>
+
+        <div class="chart-row even">
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head"><div class="panel-title">基本信息</div></div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label>显示名称</label>
+                  <input class="input" type="text" value="系统管理员">
+                </div>
+                <div class="field">
+                  <label>用户名</label>
+                  <input class="input" type="text" value="admin" disabled>
+                  <div class="hint">用户名不可修改。</div>
+                </div>
+                <div class="field full">
+                  <label>邮箱</label>
+                  <input class="input" type="email" value="admin@example.com">
+                </div>
+                <div class="field full">
+                  <label>个人简介</label>
+                  <textarea style="min-height:76px">负责平台运维与 RBAC 权限治理。</textarea>
+                </div>
+              </div>
+              <div class="form-footer">
+                <button class="btn btn-primary" type="button" data-toast="个人资料已保存" data-toast-type="ok">保存修改</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0">
+            <div class="panel-head"><div class="panel-title">修改密码</div><div class="spacer"></div><span class="panel-sub">上次修改：2026-11-02</span></div>
+            <div class="panel-body">
+              <div class="form-grid" style="grid-template-columns:1fr">
+                <div class="field">
+                  <label>当前密码</label>
+                  <input class="input" type="password" placeholder="请输入当前密码">
+                </div>
+                <div class="field">
+                  <label>新密码</label>
+                  <input class="input" type="password" placeholder="至少 8 位，包含字母与数字">
+                </div>
+                <div class="field">
+                  <label>确认新密码</label>
+                  <input class="input" type="password" placeholder="再次输入新密码">
+                </div>
+              </div>
+              <div class="form-footer">
+                <button class="btn btn-primary" type="button" data-toast="密码已更新，请使用新密码重新登录" data-toast-type="ok">更新密码</button>
+              </div>
+              <div class="note" style="margin-top:16px">
+                <i data-icon="lock"></i>
+                <span>密码使用 bcrypt 加密存储；登录态为 JWT（30 分钟有效），退出登录会在服务端将 token 加入黑名单。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:0">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">我的权限</div>
+              <div class="panel-sub">来源：GET /api/v1/users/me · 顶层 permissions 为去重后的权限码数组</div>
+            </div>
+            <div class="spacer"></div>
+            <a class="btn btn-ghost btn-sm" href="system-roles.html"><i data-icon="shield"></i>查看角色</a>
+          </div>
+          <div class="panel-body">
+            <div class="perm-modules">
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">Agent</span><span class="perm-module-count">6</span></div>
+                <div class="perm-pills"><span class="pill">agent:list</span><span class="pill">agent:create</span><span class="pill">agent:update</span><span class="pill">agent:delete</span><span class="pill">agent:manage</span><span class="pill">agent:publish</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">供应商</span><span class="perm-module-count">5</span></div>
+                <div class="perm-pills"><span class="pill">provider:list</span><span class="pill">provider:create</span><span class="pill">provider:update</span><span class="pill">provider:delete</span><span class="pill">provider:test</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">模型</span><span class="perm-module-count">4</span></div>
+                <div class="perm-pills"><span class="pill">model:list</span><span class="pill">model:create</span><span class="pill">model:update</span><span class="pill">model:delete</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">Prompt</span><span class="perm-module-count">5</span></div>
+                <div class="perm-pills"><span class="pill">prompt:list</span><span class="pill">prompt:create</span><span class="pill">prompt:update</span><span class="pill">prompt:delete</span><span class="pill">prompt:publish</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">知识库</span><span class="perm-module-count">6</span></div>
+                <div class="perm-pills"><span class="pill">knowledge:list</span><span class="pill">knowledge:create</span><span class="pill">knowledge:update</span><span class="pill">knowledge:delete</span><span class="pill">knowledge:upload</span><span class="pill">knowledge:test</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">工具</span><span class="perm-module-count">6</span></div>
+                <div class="perm-pills"><span class="pill">tool:list</span><span class="pill">tool:create</span><span class="pill">tool:update</span><span class="pill">tool:delete</span><span class="pill">tool:manage</span><span class="pill">tool:test</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">用户</span><span class="perm-module-count">4</span></div>
+                <div class="perm-pills"><span class="pill">user:list</span><span class="pill">user:create</span><span class="pill">user:delete</span><span class="pill">user:assign-role</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">角色</span><span class="perm-module-count">5</span></div>
+                <div class="perm-pills"><span class="pill">role:list</span><span class="pill">role:create</span><span class="pill">role:update</span><span class="pill">role:delete</span><span class="pill">role:assign-permission</span></div>
+              </div>
+              <div class="perm-module">
+                <div class="perm-module-head"><span class="perm-module-name">权限</span><span class="perm-module-count">4</span></div>
+                <div class="perm-pills"><span class="pill">permission:list</span><span class="pill">permission:create</span><span class="pill">permission:update</span><span class="pill">permission:delete</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

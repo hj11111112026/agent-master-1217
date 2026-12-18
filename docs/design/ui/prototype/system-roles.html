@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="system-roles" data-crumb="角色管理" data-crumb-parent="系统设置" data-crumb-parent-href="system-roles.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">角色管理</h1>
+            <p class="page-sub">维护角色与权限的映射关系。左侧选择角色，右侧查看并调整其权限码。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <a class="btn btn-ghost" href="system-permissions.html"><i data-icon="key"></i>权限管理</a>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-role"><i data-icon="plus"></i>新建角色</button>
+          </div>
+        </div>
+
+        <div class="role-layout">
+          <!-- 角色列表 -->
+          <div>
+            <button type="button" class="role-card on" data-role-switch="admin">
+              <div class="role-card-head">
+                <span class="icon-tile sm"><i data-icon="shield"></i></span>
+                <span class="role-card-name">管理员</span>
+                <span class="code-chip" style="margin-left:auto">admin</span>
+              </div>
+              <div class="role-card-desc">平台运维者，拥有全部 45 个权限码，可管理用户、角色与权限。</div>
+              <div class="role-card-meta"><span>权限 <b>45</b></span><span>用户 <b>1</b></span><span><span class="badge ok no-dot" style="padding:0 6px">系统角色</span></span></div>
+            </button>
+
+            <button type="button" class="role-card" data-role-switch="operator">
+              <div class="role-card-head">
+                <span class="icon-tile sm teal"><i data-icon="users"></i></span>
+                <span class="role-card-name">运营人员</span>
+                <span class="code-chip" style="margin-left:auto">operator</span>
+              </div>
+              <div class="role-card-desc">日常业务使用者，拥有 32 个业务权限码，系统管理完全不可见。</div>
+              <div class="role-card-meta"><span>权限 <b>32</b></span><span>用户 <b>5</b></span><span><span class="badge ok no-dot" style="padding:0 6px">系统角色</span></span></div>
+            </button>
+
+            <button type="button" class="role-card" data-role-switch="auditor">
+              <div class="role-card-head">
+                <span class="icon-tile sm slate"><i data-icon="eye"></i></span>
+                <span class="role-card-name">审计员</span>
+                <span class="code-chip" style="margin-left:auto">auditor</span>
+              </div>
+              <div class="role-card-desc">示例角色：只能查看各业务模块与用户列表，不能执行任何写操作。</div>
+              <div class="role-card-meta"><span>权限 <b>7</b></span><span>用户 <b>0</b></span><span><span class="badge slate no-dot" style="padding:0 6px">自定义</span></span></div>
+            </button>
+
+            <div class="note info" style="margin-top:14px">
+              <i data-icon="info"></i>
+              <span>operator 登录后，侧边栏不显示「系统设置」分组；直接访问 /system/* 会看到 403 提示页。</span>
+            </div>
+          </div>
+
+          <!-- 角色详情 -->
+          <div>
+            <div class="panel" data-role-panel="admin">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">管理员 · admin</div>
+                  <div class="panel-sub">全部 45 个权限码 · 业务模块 32 + 系统管理 13</div>
+                </div>
+                <div class="spacer"></div>
+                <span class="badge ok no-dot">系统角色</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-toast="原型演示：编辑角色信息"><i data-icon="edit"></i>编辑</button>
+              </div>
+              <div class="panel-body">
+                <div class="perm-modules">
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">Agent</span><span class="perm-module-count">6 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">agent:list</span><span class="pill">agent:create</span><span class="pill">agent:update</span><span class="pill">agent:delete</span><span class="pill">agent:manage</span><span class="pill">agent:publish</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">供应商</span><span class="perm-module-count">5 / 5</span></div>
+                    <div class="perm-pills"><span class="pill">provider:list</span><span class="pill">provider:create</span><span class="pill">provider:update</span><span class="pill">provider:delete</span><span class="pill">provider:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">模型</span><span class="perm-module-count">4 / 4</span></div>
+                    <div class="perm-pills"><span class="pill">model:list</span><span class="pill">model:create</span><span class="pill">model:update</span><span class="pill">model:delete</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">Prompt</span><span class="perm-module-count">5 / 5</span></div>
+                    <div class="perm-pills"><span class="pill">prompt:list</span><span class="pill">prompt:create</span><span class="pill">prompt:update</span><span class="pill">prompt:delete</span><span class="pill">prompt:publish</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">知识库</span><span class="perm-module-count">6 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">knowledge:list</span><span class="pill">knowledge:create</span><span class="pill">knowledge:update</span><span class="pill">knowledge:delete</span><span class="pill">knowledge:upload</span><span class="pill">knowledge:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">工具</span><span class="perm-module-count">6 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">tool:list</span><span class="pill">tool:create</span><span class="pill">tool:update</span><span class="pill">tool:delete</span><span class="pill">tool:manage</span><span class="pill">tool:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">用户</span><span class="perm-module-count">4 / 4</span></div>
+                    <div class="perm-pills"><span class="pill">user:list</span><span class="pill">user:create</span><span class="pill">user:delete</span><span class="pill">user:assign-role</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">角色</span><span class="perm-module-count">5 / 5</span></div>
+                    <div class="perm-pills"><span class="pill">role:list</span><span class="pill">role:create</span><span class="pill">role:update</span><span class="pill">role:delete</span><span class="pill">role:assign-permission</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">权限</span><span class="perm-module-count">4 / 4</span></div>
+                    <div class="perm-pills"><span class="pill">permission:list</span><span class="pill">permission:create</span><span class="pill">permission:update</span><span class="pill">permission:delete</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" data-role-panel="operator" hidden>
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">运营人员 · operator</div>
+                  <div class="panel-sub">32 个业务权限码 · 不包含任何 user / role / permission 码</div>
+                </div>
+                <div class="spacer"></div>
+                <span class="badge ok no-dot">系统角色</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-toast="原型演示：编辑角色信息"><i data-icon="edit"></i>编辑</button>
+              </div>
+              <div class="panel-body">
+                <div class="perm-modules">
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">Agent</span><span class="perm-module-count">6 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">agent:list</span><span class="pill">agent:create</span><span class="pill">agent:update</span><span class="pill">agent:delete</span><span class="pill">agent:manage</span><span class="pill">agent:publish</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">供应商</span><span class="perm-module-count">5 / 5</span></div>
+                    <div class="perm-pills"><span class="pill">provider:list</span><span class="pill">provider:create</span><span class="pill">provider:update</span><span class="pill">provider:delete</span><span class="pill">provider:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">模型</span><span class="perm-module-count">4 / 4</span></div>
+                    <div class="perm-pills"><span class="pill">model:list</span><span class="pill">model:create</span><span class="pill">model:update</span><span class="pill">model:delete</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">Prompt</span><span class="perm-module-count">5 / 5</span></div>
+                    <div class="perm-pills"><span class="pill">prompt:list</span><span class="pill">prompt:create</span><span class="pill">prompt:update</span><span class="pill">prompt:delete</span><span class="pill">prompt:publish</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">知识库</span><span class="perm-module-count">6 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">knowledge:list</span><span class="pill">knowledge:create</span><span class="pill">knowledge:update</span><span class="pill">knowledge:delete</span><span class="pill">knowledge:upload</span><span class="pill">knowledge:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">工具</span><span class="perm-module-count">6 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">tool:list</span><span class="pill">tool:create</span><span class="pill">tool:update</span><span class="pill">tool:delete</span><span class="pill">tool:manage</span><span class="pill">tool:test</span></div>
+                  </div>
+                  <div class="perm-module off">
+                    <div class="perm-module-head"><span class="perm-module-name">用户</span><span class="perm-module-count">0 / 4</span></div>
+                    <div class="perm-pills"><span class="pill off">user:list</span><span class="pill off">user:create</span><span class="pill off">user:delete</span><span class="pill off">user:assign-role</span></div>
+                  </div>
+                  <div class="perm-module off">
+                    <div class="perm-module-head"><span class="perm-module-name">角色</span><span class="perm-module-count">0 / 5</span></div>
+                    <div class="perm-pills"><span class="pill off">role:list</span><span class="pill off">role:create</span><span class="pill off">role:update</span><span class="pill off">role:delete</span><span class="pill off">role:assign-permission</span></div>
+                  </div>
+                  <div class="perm-module off">
+                    <div class="perm-module-head"><span class="perm-module-name">权限</span><span class="perm-module-count">0 / 4</span></div>
+                    <div class="perm-pills"><span class="pill off">permission:list</span><span class="pill off">permission:create</span><span class="pill off">permission:update</span><span class="pill off">permission:delete</span></div>
+                  </div>
+                </div>
+                <div class="note warn" style="margin-top:16px">
+                  <i data-icon="alert"></i>
+                  <span>该角色不包含系统管理权限码，因此侧边栏的「系统设置」分组不渲染、系统页面按钮全部隐藏、直接访问 /system/* 返回 403。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" data-role-panel="auditor" hidden>
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">审计员 · auditor</div>
+                  <div class="panel-sub">示例角色 · 仅拥有各业务模块的 list 权限与 user:list，用于演示按钮级门控</div>
+                </div>
+                <div class="spacer"></div>
+                <span class="badge slate no-dot">自定义</span>
+                <button class="btn btn-ghost btn-sm" type="button" data-toast="原型演示：编辑角色信息"><i data-icon="edit"></i>编辑</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-toast="原型演示：删除角色 auditor" data-toast-type="warn"><i data-icon="trash"></i>删除</button>
+              </div>
+              <div class="panel-body">
+                <div class="perm-modules">
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">Agent</span><span class="perm-module-count">1 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">agent:list</span><span class="pill off">agent:create</span><span class="pill off">agent:update</span><span class="pill off">agent:delete</span><span class="pill off">agent:manage</span><span class="pill off">agent:publish</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">供应商</span><span class="perm-module-count">1 / 5</span></div>
+                    <div class="perm-pills"><span class="pill">provider:list</span><span class="pill off">provider:create</span><span class="pill off">provider:update</span><span class="pill off">provider:delete</span><span class="pill off">provider:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">模型</span><span class="perm-module-count">1 / 4</span></div>
+                    <div class="perm-pills"><span class="pill">model:list</span><span class="pill off">model:create</span><span class="pill off">model:update</span><span class="pill off">model:delete</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">Prompt</span><span class="perm-module-count">1 / 5</span></div>
+                    <div class="perm-pills"><span class="pill">prompt:list</span><span class="pill off">prompt:create</span><span class="pill off">prompt:update</span><span class="pill off">prompt:delete</span><span class="pill off">prompt:publish</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">知识库</span><span class="perm-module-count">1 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">knowledge:list</span><span class="pill off">knowledge:create</span><span class="pill off">knowledge:update</span><span class="pill off">knowledge:delete</span><span class="pill off">knowledge:upload</span><span class="pill off">knowledge:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">工具</span><span class="perm-module-count">1 / 6</span></div>
+                    <div class="perm-pills"><span class="pill">tool:list</span><span class="pill off">tool:create</span><span class="pill off">tool:update</span><span class="pill off">tool:delete</span><span class="pill off">tool:manage</span><span class="pill off">tool:test</span></div>
+                  </div>
+                  <div class="perm-module">
+                    <div class="perm-module-head"><span class="perm-module-name">用户</span><span class="perm-module-count">1 / 4</span></div>
+                    <div class="perm-pills"><span class="pill">user:list</span><span class="pill off">user:create</span><span class="pill off">user:delete</span><span class="pill off">user:assign-role</span></div>
+                  </div>
+                  <div class="perm-module off">
+                    <div class="perm-module-head"><span class="perm-module-name">角色</span><span class="perm-module-count">0 / 5</span></div>
+                    <div class="perm-pills"><span class="pill off">role:list</span><span class="pill off">role:create</span><span class="pill off">role:update</span><span class="pill off">role:delete</span><span class="pill off">role:assign-permission</span></div>
+                  </div>
+                  <div class="perm-module off">
+                    <div class="perm-module-head"><span class="perm-module-name">权限</span><span class="perm-module-count">0 / 4</span></div>
+                    <div class="perm-pills"><span class="pill off">permission:list</span><span class="pill off">permission:create</span><span class="pill off">permission:update</span><span class="pill off">permission:delete</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-role" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>新建角色</h3>
+    <p>创建后可在角色详情中分配权限码。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>角色名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：质检员"></div>
+        <div class="field"><label>角色编码 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：reviewer"></div>
+      </div>
+      <div class="field"><label>描述</label><textarea placeholder="说明该角色的职责与权限范围"></textarea></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="角色已创建，请继续分配权限码" data-toast-type="ok">创建角色</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

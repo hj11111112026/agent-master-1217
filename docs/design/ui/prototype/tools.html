@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工具管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="tools" data-crumb="工具管理">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">工具管理</h1>
+            <p class="page-sub">注册并编排 Agent 可调用的工具：内置工具、HTTP API 与自定义函数，统一查看调用健康度。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：打开工具调用日志"><i data-icon="scroll"></i>调用日志</button>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-tool"><i data-icon="plus"></i>注册工具</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">工具总数</div><div class="val">12</div></div>
+          <div class="stat"><div class="label">已启用</div><div class="val" style="color:var(--ok-ink)">10<small>个</small></div></div>
+          <div class="stat"><div class="label">近 7 日调用</div><div class="val">89,420</div></div>
+          <div class="stat"><div class="label">平均成功率</div><div class="val">97.6<small>%</small></div></div>
+        </div>
+
+        <div class="panel" data-list style="margin-bottom:0">
+          <div class="table-toolbar">
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">12</span></button>
+              <button class="tab" type="button" data-filter="enabled">已启用 <span class="count">10</span></button>
+              <button class="tab" type="button" data-filter="disabled">已停用 <span class="count">2</span></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索工具名称、描述…" data-search aria-label="搜索工具">
+            </div>
+            <select class="select" aria-label="按类型筛选">
+              <option>全部类型</option>
+              <option>内置</option>
+              <option>HTTP API</option>
+              <option>自定义函数</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="min-width:200px">工具</th>
+                  <th>类型</th>
+                  <th style="min-width:220px">描述</th>
+                  <th>状态</th>
+                  <th class="right">7 日调用</th>
+                  <th class="right">成功率</th>
+                  <th class="right">平均延迟</th>
+                  <th class="right">关联 Agent</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile"><i data-icon="globe"></i></span><span class="strong">天气查询</span></div></td>
+                  <td><span class="type-chip"><i data-icon="link"></i>HTTP API</span></td>
+                  <td>查询指定城市的实时天气与未来 7 天预报</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">15,678</td>
+                  <td class="right num">98.5%</td>
+                  <td class="right num">245ms</td>
+                  <td class="right num">5</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile navy"><i data-icon="database"></i></span><span class="strong">数据库查询</span></div></td>
+                  <td><span class="type-chip"><i data-icon="terminal"></i>自定义函数</span></td>
+                  <td>执行只读 SQL 查询并返回结果，支持 MySQL / PostgreSQL</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">8,934</td>
+                  <td class="right num">99.2%</td>
+                  <td class="right num">156ms</td>
+                  <td class="right num">3</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile"><i data-icon="mail"></i></span><span class="strong">邮件发送</span></div></td>
+                  <td><span class="type-chip"><i data-icon="link"></i>HTTP API</span></td>
+                  <td>发送电子邮件，支持 HTML 格式与附件</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">23,456</td>
+                  <td class="right num">97.8%</td>
+                  <td class="right num">892ms</td>
+                  <td class="right num">7</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile teal"><i data-icon="upload"></i></span><span class="strong">文件上传</span></div></td>
+                  <td><span class="type-chip"><i data-icon="terminal"></i>自定义函数</span></td>
+                  <td>上传文件到对象存储，支持多种文件格式</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">12,345</td>
+                  <td class="right num">99.5%</td>
+                  <td class="right num">1,234ms</td>
+                  <td class="right num">4</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile"><i data-icon="globe"></i></span><span class="strong">网页抓取</span></div></td>
+                  <td><span class="type-chip"><i data-icon="link"></i>HTTP API</span></td>
+                  <td>抓取网页正文并转换为 Markdown</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">6,789</td>
+                  <td class="right num">96.4%</td>
+                  <td class="right num">1,520ms</td>
+                  <td class="right num">2</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile amber"><i data-icon="eye"></i></span><span class="strong">图片识别</span></div></td>
+                  <td><span class="type-chip"><i data-icon="zap"></i>内置</span></td>
+                  <td>识别图片中的文字、物体与场景标签</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">5,432</td>
+                  <td class="right num">98.1%</td>
+                  <td class="right num">680ms</td>
+                  <td class="right num">2</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile amber"><i data-icon="activity"></i></span><span class="strong">语音合成</span></div></td>
+                  <td><span class="type-chip"><i data-icon="zap"></i>内置</span></td>
+                  <td>将文本转换为自然语音，支持多音色</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">4,210</td>
+                  <td class="right num">98.9%</td>
+                  <td class="right num">540ms</td>
+                  <td class="right num">1</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile navy"><i data-icon="globe"></i></span><span class="strong">翻译服务</span></div></td>
+                  <td><span class="type-chip"><i data-icon="zap"></i>内置</span></td>
+                  <td>支持 30+ 语言互译，保持术语表一致</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">4,521</td>
+                  <td class="right num">99.1%</td>
+                  <td class="right num">310ms</td>
+                  <td class="right num">2</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile"><i data-icon="message"></i></span><span class="strong">短信发送</span></div></td>
+                  <td><span class="type-chip"><i data-icon="link"></i>HTTP API</span></td>
+                  <td>发送验证码与通知短信，支持签名与模板</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">3,876</td>
+                  <td class="right num">96.8%</td>
+                  <td class="right num">420ms</td>
+                  <td class="right num">2</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile teal"><i data-icon="wallet"></i></span><span class="strong">支付接口</span></div></td>
+                  <td><span class="type-chip"><i data-icon="terminal"></i>自定义函数</span></td>
+                  <td>创建支付订单、查询支付状态与退款</td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="right num">2,134</td>
+                  <td class="right num">99.7%</td>
+                  <td class="right num">760ms</td>
+                  <td class="right num">1</td>
+                  <td><div class="link-actions"><a href="#" data-open="dialog-test-tool">测试</a><a href="#" data-toast="原型演示：已停用工具">停用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="disabled">
+                  <td><div class="name-cell"><span class="icon-tile slate"><i data-icon="globe"></i></span><span class="strong">地图定位</span></div></td>
+                  <td><span class="type-chip"><i data-icon="zap"></i>内置</span></td>
+                  <td>地址解析、经纬度转换与路线距离计算</td>
+                  <td><span class="badge slate">已停用</span></td>
+                  <td class="right num">—</td>
+                  <td class="right num">—</td>
+                  <td class="right num">—</td>
+                  <td class="right num">0</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：已启用工具" data-toast-type="ok">启用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-row data-status="disabled">
+                  <td><div class="name-cell"><span class="icon-tile slate"><i data-icon="calendar"></i></span><span class="strong">日历管理</span></div></td>
+                  <td><span class="type-chip"><i data-icon="link"></i>HTTP API</span></td>
+                  <td>创建日程、查询空闲时间与发送会议邀请</td>
+                  <td><span class="badge slate">已停用</span></td>
+                  <td class="right num">—</td>
+                  <td class="right num">—</td>
+                  <td class="right num">—</td>
+                  <td class="right num">0</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：已启用工具" data-toast-type="ok">启用</a><a href="#" data-toast="原型演示：编辑工具">编辑</a></div></td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="9">
+                    <div class="empty">
+                      <i data-icon="search"></i>
+                      <div class="empty-title">没有匹配的工具</div>
+                      <div>调整关键词或状态筛选后重试。</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 12 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">12</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" aria-label="下一页" disabled><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-test-tool" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" style="width:520px">
+    <h3>工具测试 · 天气查询</h3>
+    <p>向工具发送测试参数，验证返回结构与延迟。</p>
+    <div class="field" style="margin-top:14px">
+      <label>请求参数（JSON）</label>
+      <textarea style="min-height:110px;font-family:var(--font-mono);font-size:12.5px">{
+  "city": "上海",
+  "days": 3
+}</textarea>
+    </div>
+    <div class="note ok" style="margin-top:12px">
+      <i data-icon="checkCircle"></i>
+      <span><b>响应正常</b> · HTTP 200 · 245ms · 返回 3 天天气数据（共 612 字符）</span>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>关闭</button>
+      <button class="btn btn-primary" type="button" data-toast="测试完成：响应 245ms" data-toast-type="ok"><i data-icon="play"></i>运行测试</button>
+    </div>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-tool" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>注册工具</h3>
+    <p>选择工具类型并填写调用定义，注册后可在 Agent 中绑定。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="field"><label>工具名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：库存查询"></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>类型</label><select class="select"><option>HTTP API</option><option>自定义函数</option><option>内置</option></select></div>
+        <div class="field"><label>超时（毫秒）</label><input class="input" type="text" value="3000"></div>
+      </div>
+      <div class="field"><label>描述</label><textarea placeholder="说明工具的用途与输入输出"></textarea></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="工具已注册" data-toast-type="ok">注册</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

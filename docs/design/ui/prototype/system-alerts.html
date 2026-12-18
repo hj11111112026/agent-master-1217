@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>告警规则 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="system-alerts" data-crumb="告警规则" data-crumb-parent="系统设置" data-crumb-parent-href="system-alerts.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">告警规则</h1>
+            <p class="page-sub">配置指标阈值与通知方式，在错误率、延迟或配额异常时及时提醒值班人员。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：查看通知记录" data-toast-type="info"><i data-icon="bell"></i>通知记录</button>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-alert"><i data-icon="plus"></i>新建告警规则</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">活跃告警</div><div class="val" style="color:var(--warn-ink)">2</div></div>
+          <div class="stat"><div class="label">今日已解决</div><div class="val">3</div></div>
+          <div class="stat"><div class="label">告警规则</div><div class="val">5</div></div>
+          <div class="stat"><div class="label">平均响应时长</div><div class="val">4.2<small>分钟</small></div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">活跃告警</div>
+            <div class="spacer"></div>
+            <span class="badge warn">2 条待处理</span>
+          </div>
+          <div class="panel-body flush">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width:80px">级别</th><th>告警内容</th><th>触发时间</th><th>持续时间</th><th>状态</th><th class="right">操作</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge warn">警告</span></td>
+                    <td><span class="strong">邮件处理 Agent 错误率超过 10%</span><div class="sub">当前错误率 15.3% · 触发规则「Agent 错误率过高」</div></td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:32</td>
+                    <td>2 小时</td>
+                    <td><span class="badge warn">活跃</span></td>
+                    <td><div class="link-actions"><a href="#" data-toast="已标记为处理中" data-toast-type="ok">处理</a><a href="#" data-toast="已静默该告警 24 小时" data-toast-type="info">静默</a></div></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge warn">警告</span></td>
+                    <td><span class="strong">Token 月度配额已使用 78%</span><div class="sub">预计月底超出预算 · 触发规则「Token 配额预警」</div></td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 13:15</td>
+                    <td>5 小时</td>
+                    <td><span class="badge warn">活跃</span></td>
+                    <td><div class="link-actions"><a href="#" data-toast="已标记为处理中" data-toast-type="ok">处理</a><a href="#" data-toast="已静默该告警 24 小时" data-toast-type="info">静默</a></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" data-list style="margin-bottom:0">
+          <div class="table-toolbar">
+            <div>
+              <div class="panel-title">告警规则</div>
+              <div class="panel-sub">共 5 条规则，按最近更新时间排序</div>
+            </div>
+            <div class="spacer"></div>
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">5</span></button>
+              <button class="tab" type="button" data-filter="enabled">已启用 <span class="count">4</span></button>
+              <button class="tab" type="button" data-filter="disabled">已停用 <span class="count">1</span></button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th style="min-width:200px">规则名称</th><th>监控指标</th><th>触发条件</th><th>通知方式</th><th>状态</th><th>最近触发</th><th class="right">操作</th></tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile sm amber"><i data-icon="alert"></i></span><span class="strong">Agent 错误率过高</span></div></td>
+                  <td>Agent 错误率</td>
+                  <td><span class="code-chip">error_rate</span> &gt; 10% 持续 5 分钟</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">邮件</span><span class="tag">站内信</span></div></td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">今日 14:32</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑告警规则">编辑</a><a href="#" data-toast="原型演示：已停用规则" data-toast-type="warn">停用</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="layers"></i></span><span class="strong">Token 配额预警</span></div></td>
+                  <td>月度 Token 用量</td>
+                  <td><span class="code-chip">token_quota_ratio</span> &ge; 80%</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">邮件</span><span class="tag">Webhook</span></div></td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">今日 13:15</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑告警规则">编辑</a><a href="#" data-toast="原型演示：已停用规则" data-toast-type="warn">停用</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="clock"></i></span><span class="strong">响应延迟过高</span></div></td>
+                  <td>P95 响应延迟</td>
+                  <td><span class="code-chip">p95_latency</span> &gt; 5s 持续 3 分钟</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">站内信</span></div></td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">昨天 21:40</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑告警规则">编辑</a><a href="#" data-toast="原型演示：已停用规则" data-toast-type="warn">停用</a></div></td>
+                </tr>
+                <tr data-row data-status="enabled">
+                  <td><div class="name-cell"><span class="icon-tile sm teal"><i data-icon="database"></i></span><span class="strong">知识库索引失败</span></div></td>
+                  <td>文档解析失败数</td>
+                  <td><span class="code-chip">parse_failed_count</span> &ge; 1</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">邮件</span><span class="tag">站内信</span></div></td>
+                  <td><span class="badge ok">已启用</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">昨天 09:30</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑告警规则">编辑</a><a href="#" data-toast="原型演示：已停用规则" data-toast-type="warn">停用</a></div></td>
+                </tr>
+                <tr data-row data-status="disabled">
+                  <td><div class="name-cell"><span class="icon-tile sm slate"><i data-icon="wallet"></i></span><span class="strong">日费用超预算</span></div></td>
+                  <td>日累计费用</td>
+                  <td><span class="code-chip">daily_cost</span> &gt; ¥500</td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="tag">邮件</span></div></td>
+                  <td><span class="badge slate">已停用</span></td>
+                  <td class="num" style="color:var(--faint);font-size:12.5px">—</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑告警规则">编辑</a><a href="#" data-toast="原型演示：已启用规则" data-toast-type="ok">启用</a></div></td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="7"><div class="empty"><i data-icon="search"></i><div class="empty-title">没有匹配的告警规则</div><div>调整筛选条件后重试。</div></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 5 条规则，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">5</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" aria-label="下一页" disabled><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-alert" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>新建告警规则</h3>
+    <p>定义指标、阈值与持续时间，命中后按通知方式提醒。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="field"><label>规则名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：调用量突增"></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>监控指标</label><select class="select"><option>Agent 错误率</option><option>P95 响应延迟</option><option>月度 Token 用量</option><option>日累计费用</option><option>文档解析失败数</option></select></div>
+        <div class="field"><label>比较符</label><select class="select"><option>&gt;</option><option>&ge;</option><option>&lt;</option></select></div>
+        <div class="field"><label>阈值</label><input class="input" type="text" placeholder="10"></div>
+        <div class="field"><label>持续时间（分钟）</label><input class="input" type="text" placeholder="5"></div>
+      </div>
+      <div class="field">
+        <label>通知方式</label>
+        <div class="check-grid" style="grid-template-columns:repeat(3,1fr)">
+          <label class="check-item"><input type="checkbox" checked><span>邮件</span></label>
+          <label class="check-item"><input type="checkbox" checked><span>站内信</span></label>
+          <label class="check-item"><input type="checkbox"><span>Webhook</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="告警规则已创建并启用" data-toast-type="ok">创建规则</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品文档知识库 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="knowledge-detail" data-crumb="产品文档知识库" data-crumb-parent="知识库" data-crumb-parent-href="knowledge.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <a class="btn btn-ghost btn-icon" href="knowledge.html" aria-label="返回知识库列表"><i data-icon="arrowLeft"></i></a>
+          <div>
+            <h1 class="page-title" style="display:flex;align-items:center;gap:10px">产品文档知识库 <span class="badge ok">就绪</span></h1>
+            <p class="page-sub">包含所有产品相关的技术文档、用户手册与 API 文档 · 关联 Agent 3 个 · 更新于 2026-12-18 12:00</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：打开检索测试"><i data-icon="flask"></i>检索测试</button>
+            <button class="btn btn-primary" type="button" data-toast="原型演示：打开上传文档弹窗" data-toast-type="info"><i data-icon="upload"></i>上传文档</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label"><i data-icon="file"></i>文档数</div><div class="kpi-value">156</div><div class="kpi-foot"><span>支持 PDF / Word / Markdown / TXT</span></div></div>
+          <div class="kpi"><div class="kpi-label"><i data-icon="layers"></i>分段数</div><div class="kpi-value">3,420</div><div class="kpi-foot"><span>平均每文档 22 段</span></div></div>
+          <div class="kpi"><div class="kpi-label"><i data-icon="database"></i>向量数</div><div class="kpi-value">3,420</div><div class="kpi-foot"><span>向量化完成率 100%</span></div></div>
+          <div class="kpi"><div class="kpi-label"><i data-icon="server"></i>存储占用</div><div class="kpi-value">245.6<small>MB</small></div><div class="kpi-foot"><span>对象存储：MinIO</span></div></div>
+        </div>
+
+        <div class="panel" data-tabs style="margin-bottom:0">
+          <div class="panel-head" style="padding-bottom:0;border-bottom:none">
+            <div class="tabs" style="margin-bottom:0;border-bottom:none;width:100%">
+              <button class="tab active" type="button" data-tab="docs">文档 <span class="count">156</span></button>
+              <button class="tab" type="button" data-tab="segments">分段 <span class="count">3,420</span></button>
+              <button class="tab" type="button" data-tab="config">分段与检索配置</button>
+            </div>
+          </div>
+
+          <div data-panel="docs">
+            <div class="table-toolbar">
+              <div class="search-wrap">
+                <i data-icon="search"></i>
+                <input class="input input-search" type="search" placeholder="搜索文档名称…" data-search aria-label="搜索文档">
+              </div>
+              <select class="select" aria-label="按处理状态筛选">
+                <option>全部状态</option>
+                <option>已完成</option>
+                <option>处理中</option>
+                <option>失败</option>
+              </select>
+              <div class="spacer"></div>
+              <button class="btn btn-ghost btn-sm" type="button" data-toast="原型演示：刷新文档列表"><i data-icon="refresh"></i>刷新</button>
+              <button class="btn btn-primary btn-sm" type="button" data-toast="原型演示：打开上传文档弹窗" data-toast-type="info"><i data-icon="upload"></i>上传文档</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th style="min-width:230px">文档</th><th>类型</th><th>状态</th><th class="right">分段数</th><th class="right">字数</th><th>上传时间</th><th class="right">操作</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="file"></i></span><div><div class="strong">产品使用手册 v3.2.pdf</div><div class="sub" style="font-family:var(--font-mono)">kb/product/manual-v3.2.pdf</div></div></div></td>
+                    <td><span class="tag">PDF</span></td>
+                    <td><span class="badge ok">已完成</span></td>
+                    <td class="right num">186</td>
+                    <td class="right num">48,230</td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 11:20</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：查看文档分段">分段</a><a href="#" data-toast="原型演示：重新解析文档">重试</a><a href="#" data-toast="原型演示：删除文档">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="file"></i></span><div><div class="strong">API 接口说明.md</div><div class="sub" style="font-family:var(--font-mono)">kb/product/api-reference.md</div></div></div></td>
+                    <td><span class="tag">Markdown</span></td>
+                    <td><span class="badge ok">已完成</span></td>
+                    <td class="right num">94</td>
+                    <td class="right num">21,460</td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 16:05</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：查看文档分段">分段</a><a href="#" data-toast="原型演示：重新解析文档">重试</a><a href="#" data-toast="原型演示：删除文档">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="file"></i></span><div><div class="strong">常见问题汇总.docx</div><div class="sub" style="font-family:var(--font-mono)">kb/product/faq.docx</div></div></div></td>
+                    <td><span class="tag">Word</span></td>
+                    <td><span class="badge ok">已完成</span></td>
+                    <td class="right num">62</td>
+                    <td class="right num">14,880</td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 10:42</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：查看文档分段">分段</a><a href="#" data-toast="原型演示：重新解析文档">重试</a><a href="#" data-toast="原型演示：删除文档">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="file"></i></span><div><div class="strong">发布说明 2026-Q4.pdf</div><div class="sub" style="font-family:var(--font-mono)">kb/product/release-2026q4.pdf</div></div></div></td>
+                    <td><span class="tag">PDF</span></td>
+                    <td><span class="badge warn">处理中</span></td>
+                    <td class="right num">—</td>
+                    <td class="right num">6,120</td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 12:01</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：查看处理进度">进度</a><a href="#" data-toast="原型演示：重新解析文档">重试</a><a href="#" data-toast="原型演示：删除文档">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="file"></i></span><div><div class="strong">部署运维指南.pdf</div><div class="sub" style="font-family:var(--font-mono)">kb/product/deploy-guide.pdf</div></div></div></td>
+                    <td><span class="tag">PDF</span></td>
+                    <td><span class="badge bad">失败</span></td>
+                    <td class="right num">—</td>
+                    <td class="right num">—</td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-16 09:30</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：查看失败原因">原因</a><a href="#" data-toast="原型演示：已重新提交解析任务" data-toast-type="ok">重试</a><a href="#" data-toast="原型演示：删除文档">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="file"></i></span><div><div class="strong">安全白皮书.pdf</div><div class="sub" style="font-family:var(--font-mono)">kb/product/security-whitepaper.pdf</div></div></div></td>
+                    <td><span class="tag">PDF</span></td>
+                    <td><span class="badge ok">已完成</span></td>
+                    <td class="right num">78</td>
+                    <td class="right num">19,340</td>
+                    <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-15 14:18</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：查看文档分段">分段</a><a href="#" data-toast="原型演示：重新解析文档">重试</a><a href="#" data-toast="原型演示：删除文档">删除</a></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span>共 156 条，当前显示 1-6 条</span>
+              <div class="pages">
+                <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+                <button type="button" class="page-active">1</button>
+                <button type="button" data-toast="原型演示：切换到第 2 页">2</button>
+                <button type="button" data-toast="原型演示：切换到第 3 页">3</button>
+                <span class="gap">…</span>
+                <button type="button" data-toast="原型演示：切换到第 26 页">26</button>
+                <button type="button" aria-label="下一页"><i data-icon="chevronRight"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="segments" hidden>
+            <div class="table-toolbar">
+              <select class="select" aria-label="按文档筛选分段">
+                <option>按文档筛选：全部文档</option>
+                <option>产品使用手册 v3.2.pdf</option>
+                <option>API 接口说明.md</option>
+              </select>
+              <div class="search-wrap">
+                <i data-icon="search"></i>
+                <input class="input input-search" type="search" placeholder="搜索分段内容…" aria-label="搜索分段">
+              </div>
+              <div class="spacer"></div>
+              <span style="font-size:12px;color:var(--muted)">分段策略：<span class="code-chip">按段落 · 512 tokens · 重叠 10%</span></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th style="width:70px">编号</th><th>分段内容</th><th style="width:120px">来源文档</th><th class="right">Token</th><th class="right">命中次数</th><th class="right">操作</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="num" style="color:var(--muted)">#1284</td>
+                    <td>智能客服 Agent 支持绑定多个知识库进行检索增强。当用户提问时，系统会先从知识库中召回最相关的 Top-K 分段，再交给模型生成回答……</td>
+                    <td><span class="tag">manual-v3.2</span></td>
+                    <td class="right num">486</td>
+                    <td class="right num">214</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑此分段">编辑</a><a href="#" data-toast="原型演示：删除此分段">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="color:var(--muted)">#1285</td>
+                    <td>创建 Agent 时需选择模型并设置 temperature、max_tokens 等参数。建议客服场景使用较低 temperature 以保证回答稳定……</td>
+                    <td><span class="tag">manual-v3.2</span></td>
+                    <td class="right num">512</td>
+                    <td class="right num">187</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑此分段">编辑</a><a href="#" data-toast="原型演示：删除此分段">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="color:var(--muted)">#1286</td>
+                    <td>POST /api/v1/agents 用于创建 Agent。请求体包含 name、description、type、model_id 与 config 字段，返回创建后的 Agent 对象……</td>
+                    <td><span class="tag">api-reference</span></td>
+                    <td class="right num">398</td>
+                    <td class="right num">156</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑此分段">编辑</a><a href="#" data-toast="原型演示：删除此分段">删除</a></div></td>
+                  </tr>
+                  <tr>
+                    <td class="num" style="color:var(--muted)">#1287</td>
+                    <td>知识库支持三种检索策略：向量检索（vector）、全文检索（keyword）与混合检索（hybrid）。混合检索会加权融合两种召回结果……</td>
+                    <td><span class="tag">manual-v3.2</span></td>
+                    <td class="right num">456</td>
+                    <td class="right num">132</td>
+                    <td><div class="link-actions"><a href="#" data-toast="原型演示：编辑此分段">编辑</a><a href="#" data-toast="原型演示：删除此分段">删除</a></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span>共 3,420 个分段，当前显示 1-4 条</span>
+              <div class="pages">
+                <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+                <button type="button" class="page-active">1</button>
+                <button type="button" data-toast="原型演示：切换到第 2 页">2</button>
+                <button type="button" aria-label="下一页"><i data-icon="chevronRight"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div data-panel="config" hidden>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div>
+                  <div class="form-section-title">基础信息</div>
+                  <dl class="kv">
+                    <dt>知识库名称</dt><dd>产品文档知识库</dd>
+                    <dt>描述</dt><dd>包含所有产品相关的技术文档、用户手册与 API 文档</dd>
+                    <dt>Embedding 模型</dt><dd><span class="code-chip">text-embedding-3-large</span></dd>
+                    <dt>向量维度</dt><dd class="num">1536</dd>
+                  </dl>
+                </div>
+                <div>
+                  <div class="form-section-title">分段策略</div>
+                  <dl class="kv">
+                    <dt>分段方式</dt><dd>按段落自动切分</dd>
+                    <dt>分段长度</dt><dd class="num">512 tokens</dd>
+                    <dt>重叠长度</dt><dd class="num">51 tokens（10%）</dd>
+                    <dt>最大分段数</dt><dd class="num">无限制</dd>
+                  </dl>
+                </div>
+              </div>
+              <div class="form-section-title" style="margin-top:20px">检索策略</div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>检索方式</label>
+                  <select class="select"><option>混合检索（hybrid）</option><option>向量检索（vector）</option><option>全文检索（keyword）</option></select>
+                </div>
+                <div class="field">
+                  <label>Top-K</label>
+                  <select class="select"><option>5</option><option>3</option><option>8</option><option>10</option></select>
+                </div>
+                <div class="field">
+                  <label>相似度阈值</label>
+                  <input class="input" type="text" value="0.70">
+                </div>
+                <div class="field">
+                  <label>重排序（Rerank）</label>
+                  <select class="select"><option>关闭</option><option>开启（bge-reranker）</option></select>
+                </div>
+              </div>
+              <div class="form-footer">
+                <button class="btn btn-ghost" type="button" data-toast="配置已重置为上次保存值" data-toast-type="info">重置</button>
+                <button class="btn btn-primary" type="button" data-toast="配置已保存" data-toast-type="ok">保存配置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

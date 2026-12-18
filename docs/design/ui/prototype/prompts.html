@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt 管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="prompts" data-crumb="Prompt 管理">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Prompt 管理</h1>
+            <p class="page-sub">工程化管理提示词模板：变量、版本、发布与回滚，统一沉淀团队的提示词资产。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：打开 Prompt 分类管理"><i data-icon="tag"></i>分类管理</button>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-prompt"><i data-icon="plus"></i>新建 Prompt</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">Prompt 总数</div><div class="val">8</div></div>
+          <div class="stat"><div class="label">已发布</div><div class="val" style="color:var(--ok-ink)">6<small>个</small></div></div>
+          <div class="stat"><div class="label">近 7 日渲染次数</div><div class="val">38,023</div></div>
+          <div class="stat"><div class="label">绑定 Agent</div><div class="val">9<small>次</small></div></div>
+        </div>
+
+        <div class="panel" data-list>
+          <div class="table-toolbar">
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">8</span></button>
+              <button class="tab" type="button" data-filter="customer">客服 <span class="count">2</span></button>
+              <button class="tab" type="button" data-filter="dev">开发 <span class="count">1</span></button>
+              <button class="tab" type="button" data-filter="copy">文案 <span class="count">1</span></button>
+              <button class="tab" type="button" data-filter="data">数据 <span class="count">2</span></button>
+              <button class="tab" type="button" data-filter="translate">翻译 <span class="count">1</span></button>
+              <button class="tab" type="button" data-filter="office">办公 <span class="count">1</span></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索 Prompt 名称、标签…" data-search aria-label="搜索 Prompt">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="min-width:240px">Prompt</th>
+                  <th>分类</th>
+                  <th>变量</th>
+                  <th>版本</th>
+                  <th>状态</th>
+                  <th class="right">使用次数</th>
+                  <th class="right">绑定 Agent</th>
+                  <th>最近更新</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="customer">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile"><i data-icon="file"></i></span>
+                      <div><div class="strong">客服对话模板</div><div class="sub">专业的客服对话提示词模板</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">客服</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{company}}</span><span class="code-chip">{{product}}</span></div></td>
+                  <td><span class="tag">v2.1</span></td>
+                  <td><span class="badge ok">已发布</span></td>
+                  <td class="right num">12,847</td>
+                  <td class="right num">3</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:30</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：查看版本历史">版本</a></div></td>
+                </tr>
+                <tr data-row data-status="dev">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile navy"><i data-icon="terminal"></i></span>
+                      <div><div class="strong">代码审查提示词</div><div class="sub">用于代码质量与安全审查</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">开发</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{language}}</span><span class="code-chip">{{code}}</span></div></td>
+                  <td><span class="tag">v1.8</span></td>
+                  <td><span class="badge ok">已发布</span></td>
+                  <td class="right num">8,234</td>
+                  <td class="right num">2</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 11:20</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：查看版本历史">版本</a></div></td>
+                </tr>
+                <tr data-row data-status="data">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile teal"><i data-icon="chart"></i></span>
+                      <div><div class="strong">数据分析提示</div><div class="sub">从指标数据中提炼结论与行动建议</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">数据</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{metric}}</span><span class="code-chip">{{period}}</span></div></td>
+                  <td><span class="tag">v1.4</span></td>
+                  <td><span class="badge ok">已发布</span></td>
+                  <td class="right num">5,632</td>
+                  <td class="right num">2</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-16 17:05</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：查看版本历史">版本</a></div></td>
+                </tr>
+                <tr data-row data-status="translate">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile navy"><i data-icon="globe"></i></span>
+                      <div><div class="strong">翻译助手</div><div class="sub">多语言互译，保持术语一致与语气自然</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">翻译</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{source_lang}}</span><span class="code-chip">{{target_lang}}</span></div></td>
+                  <td><span class="tag">v2.3</span></td>
+                  <td><span class="badge ok">已发布</span></td>
+                  <td class="right num">4,521</td>
+                  <td class="right num">1</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-15 15:30</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：查看版本历史">版本</a></div></td>
+                </tr>
+                <tr data-row data-status="copy">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile amber"><i data-icon="sparkles"></i></span>
+                      <div><div class="strong">文案生成模板</div><div class="sub">按主题、受众与语气生成营销文案</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">文案</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{topic}}</span><span class="code-chip">{{audience}}</span><span class="code-chip">{{tone}}</span></div></td>
+                  <td><span class="tag">v3.0</span></td>
+                  <td><span class="badge ok">已发布</span></td>
+                  <td class="right num">3,876</td>
+                  <td class="right num">2</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-14 16:42</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：查看版本历史">版本</a></div></td>
+                </tr>
+                <tr data-row data-status="customer">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile"><i data-icon="message"></i></span>
+                      <div><div class="strong">售后服务模板</div><div class="sub">退换货与售后工单场景的标准回复</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">客服</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{order_id}}</span><span class="code-chip">{{policy}}</span></div></td>
+                  <td><span class="tag">v1.1</span></td>
+                  <td><span class="badge ok">已发布</span></td>
+                  <td class="right num">2,913</td>
+                  <td class="right num">1</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-12 09:15</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：查看版本历史">版本</a></div></td>
+                </tr>
+                <tr data-row data-status="office">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile slate"><i data-icon="file"></i></span>
+                      <div><div class="strong">会议纪要模板</div><div class="sub">从转写文本中提取决议与待办事项</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">办公</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{transcript}}</span></div></td>
+                  <td><span class="tag">v1.0</span></td>
+                  <td><span class="badge slate">草稿</span></td>
+                  <td class="right num" style="color:var(--faint)">—</td>
+                  <td class="right num">0</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-11 10:20</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：已发布该 Prompt">发布</a></div></td>
+                </tr>
+                <tr data-row data-status="data">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile slate"><i data-icon="terminal"></i></span>
+                      <div><div class="strong">SQL 生成提示</div><div class="sub">根据表结构与业务问题生成只读 SQL</div></div>
+                    </div>
+                  </td>
+                  <td><span class="tag">数据</span></td>
+                  <td><div style="display:flex;gap:4px;flex-wrap:wrap"><span class="code-chip">{{schema}}</span><span class="code-chip">{{question}}</span></div></td>
+                  <td><span class="tag">v0.4</span></td>
+                  <td><span class="badge slate">草稿</span></td>
+                  <td class="right num" style="color:var(--faint)">—</td>
+                  <td class="right num">0</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-09 14:50</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：查看 Prompt 内容">查看</a><a href="#" data-toast="原型演示：编辑 Prompt">编辑</a><a href="#" data-toast="原型演示：已发布该 Prompt">发布</a></div></td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="9">
+                    <div class="empty">
+                      <i data-icon="search"></i>
+                      <div class="empty-title">没有匹配的 Prompt</div>
+                      <div>调整分类或关键词后重试。</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 8 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">8</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" aria-label="下一页" disabled><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-prompt" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>新建 Prompt</h3>
+    <p>使用 <span class="code-chip">{{变量名}}</span> 声明模板变量。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="field"><label>名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：工单回复模板"></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>分类</label><select class="select"><option>客服</option><option>开发</option><option>文案</option><option>数据</option><option>翻译</option><option>办公</option></select></div>
+        <div class="field"><label>标签</label><input class="input" type="text" placeholder="客服, 工单"></div>
+      </div>
+      <div class="field"><label>模板内容</label><textarea placeholder="你是一名{{role}}，请根据{{context}}完成…"></textarea></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="Prompt 草稿已创建" data-toast-type="ok">创建</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>无权限访问 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="forbidden" data-role="operator" data-crumb="无权限访问">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="panel" style="margin-bottom:0">
+          <div class="forbidden">
+            <div class="shield"><i data-icon="shieldAlert" style="display:flex;width:34px;height:34px"></i></div>
+            <h1>无权限访问</h1>
+            <p>你没有访问该页面的权限，请联系管理员。</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="dashboard.html"><i data-icon="home"></i>返回工作台</a>
+              <a class="btn btn-ghost" href="login.html"><i data-icon="logout"></i>退出登录</a>
+            </div>
+            <div style="margin-top:26px;font-size:12px;color:var(--faint);line-height:1.9">
+              <div>当前身份：<span class="code-chip">operator</span> 运营人员 · 32 个业务权限码</div>
+              <div>访问路径：<span class="code-chip">/system/users</span> · 缺少权限码 <span class="code-chip">user:list</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note info" style="margin-top:16px">
+          <i data-icon="info"></i>
+          <span><b>原型说明：</b>本页以 operator 身份渲染 —— 侧边栏不出现「系统设置」分组。路由守卫在权限不足时直接渲染 403 提示页，地址栏保持不变，<b>不会跳转登录页</b>；接口返回业务码 403 时仅弹出「无权限执行此操作」提示，同样不跳转。</span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

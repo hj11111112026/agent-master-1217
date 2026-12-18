@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统配置 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="system-settings" data-crumb="系统配置" data-crumb-parent="系统设置" data-crumb-parent-href="system-settings.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">系统配置</h1>
+            <p class="page-sub">平台级基础参数、安全策略与对象存储配置，变更即时生效（部分配置需重启后端）。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：已重置为最近保存的配置" data-toast-type="info"><i data-icon="refresh"></i>重置</button>
+            <button class="btn btn-primary" type="button" data-toast="系统配置已保存" data-toast-type="ok"><i data-icon="check"></i>保存全部修改</button>
+          </div>
+        </div>
+
+        <div class="settings-layout" data-tabs>
+          <div class="side-tabs" role="tablist" aria-label="配置分组">
+            <button class="side-tab active" type="button" data-tab="general"><i data-icon="sliders"></i>基础设置</button>
+            <button class="side-tab" type="button" data-tab="security"><i data-icon="lock"></i>安全策略</button>
+            <button class="side-tab" type="button" data-tab="storage"><i data-icon="server"></i>存储与通知</button>
+          </div>
+
+          <div>
+            <!-- 基础设置 -->
+            <div data-panel="general">
+              <div class="panel">
+                <div class="panel-head"><div class="panel-title">平台信息</div></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>平台名称</label>
+                      <input class="input" type="text" value="辰光 Agent">
+                      <div class="hint">显示在登录页、侧边栏与浏览器标题中。</div>
+                    </div>
+                    <div class="field">
+                      <label>平台简称</label>
+                      <input class="input" type="text" value="辰光 Agent">
+                    </div>
+                    <div class="field full">
+                      <label>平台描述</label>
+                      <input class="input" type="text" value="企业级 AI Agent 管理平台">
+                    </div>
+                    <div class="field">
+                      <label>默认语言</label>
+                      <select class="select"><option>简体中文</option><option>English</option></select>
+                    </div>
+                    <div class="field">
+                      <label>时区</label>
+                      <select class="select"><option>Asia/Shanghai (UTC+8)</option><option>UTC</option></select>
+                    </div>
+                    <div class="field">
+                      <label>运行环境</label>
+                      <select class="select"><option>dev（本地 SQLite + fakeredis）</option><option>prod（MySQL + Redis）</option></select>
+                      <div class="hint">本地开发默认 SQLite + fakeredis，无需 Docker。</div>
+                    </div>
+                    <div class="field">
+                      <label>默认 Embedding 模型</label>
+                      <select class="select"><option>text-embedding-3-large</option><option>text-embedding-ada-002</option><option>bge-large-zh-v1.5</option></select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0">
+                <div class="panel-head"><div class="panel-title">平台概览</div><div class="spacer"></div><span class="panel-sub">只读信息</span></div>
+                <div class="panel-body">
+                  <div class="form-grid" style="grid-template-columns:repeat(4,1fr)">
+                    <div><div class="kpi-label" style="margin-bottom:3px">已注册模块</div><div class="num" style="font-size:17px;font-weight:700">11 个</div></div>
+                    <div><div class="kpi-label" style="margin-bottom:3px">API 接口</div><div class="num" style="font-size:17px;font-weight:700">77 个</div></div>
+                    <div><div class="kpi-label" style="margin-bottom:3px">权限码</div><div class="num" style="font-size:17px;font-weight:700">45 个</div></div>
+                    <div><div class="kpi-label" style="margin-bottom:3px">版本</div><div class="num" style="font-size:17px;font-weight:700">V3.0.3</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 安全策略 -->
+            <div data-panel="security" hidden>
+              <div class="panel">
+                <div class="panel-head"><div class="panel-title">认证与会话</div></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>JWT 有效期</label>
+                      <select class="select"><option>30 分钟</option><option>60 分钟</option><option>120 分钟</option></select>
+                      <div class="hint">本版不引入 refresh token，过期后需重新登录。</div>
+                    </div>
+                    <div class="field">
+                      <label>JWT 签名算法</label>
+                      <input class="input" type="text" value="HS256" disabled>
+                    </div>
+                    <div class="field">
+                      <label>JWT 密钥来源</label>
+                      <input class="input" type="text" value=".env · JWT_SECRET_KEY（已外置）" disabled>
+                      <div class="hint">源码中不再硬编码密钥。</div>
+                    </div>
+                    <div class="field">
+                      <label>服务端登出</label>
+                      <select class="select"><option>启用（缓存黑名单，TTL = token 剩余有效期）</option><option>关闭</option></select>
+                    </div>
+                    <div class="field">
+                      <label>登录验证码</label>
+                      <select class="select"><option>开启（4 位字符，5 分钟有效）</option><option>关闭</option></select>
+                    </div>
+                    <div class="field">
+                      <label>密码最小长度</label>
+                      <input class="input" type="text" value="8">
+                    </div>
+                    <div class="field">
+                      <label>登录失败锁定</label>
+                      <input class="input" type="text" value="5 次 / 15 分钟">
+                    </div>
+                    <div class="field">
+                      <label>权限判定模式</label>
+                      <input class="input" type="text" value="纯 RBAC（不读取 is_superuser）" disabled>
+                      <div class="hint">管理员权限同样由角色授予，可被降权。</div>
+                    </div>
+                  </div>
+                  <div class="note warn" style="margin-top:16px">
+                    <i data-icon="alert"></i>
+                    <span><b>上线前需确认：</b>本地开发使用 fakeredis 内存缓存，进程重启后登出黑名单会清空；生产环境须切换为真实 Redis（当前需修改 <span class="code-chip">redis_cache.py</span>）。</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0">
+                <div class="panel-head"><div class="panel-title">接口权限策略</div></div>
+                <div class="panel-body">
+                  <dl class="kv" style="grid-template-columns:190px 1fr">
+                    <dt>授权机制</dt><dd>两层兜底：router 级登录依赖 + 接口级 <span class="code-chip">require_permission(code)</span></dd>
+                    <dt>接口覆盖口径</dt><dd>77 个接口 = 公开 3 个 + 受保护 74 个（白名单 2 个 + 权限码 72 个）</dd>
+                    <dt>权限不足响应</dt><dd>HTTP 200 + <span class="code-chip">{"code": 403, "message": "无权限执行此操作"}</span></dd>
+                    <dt>权限缓存</dt><dd>本版不启用（<span class="code-chip">selectin</span> 一次加载，无 N+1）</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <!-- 存储与通知 -->
+            <div data-panel="storage" hidden>
+              <div class="panel">
+                <div class="panel-head"><div class="panel-title">对象存储（MinIO）</div><div class="spacer"></div><span class="badge ok no-dot">已连接</span></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Endpoint</label>
+                      <input class="input" type="text" value="localhost:9000">
+                    </div>
+                    <div class="field">
+                      <label>Bucket</label>
+                      <input class="input" type="text" value="chenguang">
+                    </div>
+                    <div class="field">
+                      <label>Access Key</label>
+                      <input class="input" type="text" value="minioadmin">
+                    </div>
+                    <div class="field">
+                      <label>Secret Key</label>
+                      <input class="input" type="password" value="minioadmin">
+                    </div>
+                    <div class="field">
+                      <label>使用 HTTPS</label>
+                      <select class="select"><option>关闭（本地开发）</option><option>开启</option></select>
+                    </div>
+                    <div class="field">
+                      <label>单文档大小上限</label>
+                      <input class="input" type="text" value="50 MB">
+                    </div>
+                  </div>
+                  <div class="note" style="margin-top:16px">
+                    <i data-icon="info"></i>
+                    <span>本地未启动 MinIO 时，启动日志会提示连接失败，知识库上传功能不可用；其余模块不受影响。</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel" style="margin-bottom:0">
+                <div class="panel-head"><div class="panel-title">通知与数据保留</div></div>
+                <div class="panel-body">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>邮件告警通知</label>
+                      <select class="select"><option>开启</option><option>关闭</option></select>
+                    </div>
+                    <div class="field">
+                      <label>告警接收邮箱</label>
+                      <input class="input" type="email" value="ops@example.com">
+                    </div>
+                    <div class="field">
+                      <label>Webhook 地址</label>
+                      <input class="input" type="text" placeholder="https://hooks.example.com/…">
+                    </div>
+                    <div class="field">
+                      <label>对话日志保留天数</label>
+                      <select class="select"><option>30 天</option><option>90 天</option><option>180 天</option></select>
+                    </div>
+                  </div>
+                  <div class="form-footer" style="margin-top:20px">
+                    <button class="btn btn-ghost" type="button" data-toast="已测试通知通道：发送成功" data-toast-type="ok"><i data-icon="send"></i>发送测试通知</button>
+                    <button class="btn btn-primary" type="button" data-toast="系统配置已保存" data-toast-type="ok">保存配置</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

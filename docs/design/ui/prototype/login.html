@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-layout="blank" data-page="login">
+  <div class="login-wrap">
+    <!-- 品牌区：晨光弧线是整套原型的视觉记忆点 -->
+    <section class="login-brand" aria-label="品牌介绍">
+      <svg class="arcs2" viewBox="0 0 380 380" fill="none" aria-hidden="true">
+        <circle cx="190" cy="190" r="170" stroke="rgba(156,200,245,.14)" stroke-width="1"/>
+        <circle cx="190" cy="190" r="120" stroke="rgba(156,200,245,.2)" stroke-width="1"/>
+        <path d="M20 190a170 170 0 0 1 340 0" stroke="rgba(156,200,245,.35)" stroke-width="1.5"/>
+      </svg>
+      <div class="brand-row">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+        </span>
+        <span class="brand-name">辰光<em>Agent</em></span>
+        <span class="brand-tag" style="margin-left:14px;border-color:rgba(156,200,245,.3);color:#9cc0e8">企业级智能体平台</span>
+      </div>
+
+      <div class="login-hero">
+        <h1>让每一个 Agent<br><span class="soft">都可管理、可衡量、可信赖</span></h1>
+        <p>从模型接入、Prompt 工程到知识库与工具编排，辰光 Agent 在一个工作台内完成智能体的全生命周期治理。</p>
+      </div>
+
+      <div class="login-stats" aria-label="平台规模">
+        <div>
+          <div class="ls-val">11</div>
+          <div class="ls-label">业务模块</div>
+        </div>
+        <div>
+          <div class="ls-val">77</div>
+          <div class="ls-label">API 接口</div>
+        </div>
+        <div>
+          <div class="ls-val">45</div>
+          <div class="ls-label">权限码（RBAC）</div>
+        </div>
+      </div>
+
+      <div class="brand-foot">© 2026 辰光 Agent 平台 · 企业版</div>
+
+      <svg class="arcs" viewBox="0 0 560 560" fill="none" aria-hidden="true">
+        <circle cx="280" cy="280" r="270" stroke="rgba(156,200,245,.14)" stroke-width="1"/>
+        <circle cx="280" cy="280" r="210" stroke="rgba(156,200,245,.2)" stroke-width="1"/>
+        <circle cx="280" cy="280" r="150" stroke="rgba(156,200,245,.26)" stroke-width="1"/>
+        <circle cx="280" cy="280" r="90" stroke="rgba(156,200,245,.32)" stroke-width="1"/>
+        <path d="M10 280a270 270 0 0 1 540 0" stroke="#8fc2f5" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <path d="M70 280a210 210 0 0 1 420 0" stroke="#8fc2f5" stroke-width="1.5" opacity=".5"/>
+        <path d="M130 280a150 150 0 0 1 300 0" stroke="#b6d8fa" stroke-width="1.2" opacity=".45"/>
+        <circle cx="280" cy="10" r="5" fill="#9cc8f5"/>
+        <circle cx="490" cy="280" r="3.5" fill="#9cc8f5" opacity=".8"/>
+      </svg>
+    </section>
+
+    <!-- 登录表单 -->
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="lc-eyebrow">企业级 Agent 管理平台</div>
+        <h2>登录辰光 Agent</h2>
+        <p class="lc-sub">使用您的账户登录平台</p>
+
+        <form class="login-form" id="loginForm" novalidate>
+          <div class="field">
+            <label for="username">用户名</label>
+            <input class="input" id="username" name="username" type="text" value="admin" autocomplete="username" placeholder="请输入用户名">
+          </div>
+
+          <div class="field">
+            <label for="password">密码</label>
+            <input class="input" id="password" name="password" type="password" value="123456" autocomplete="current-password" placeholder="请输入密码">
+          </div>
+
+          <div class="field">
+            <label for="captchaInput">验证码</label>
+            <div class="captcha-row">
+              <input class="input" id="captchaInput" name="captcha" type="text" maxlength="4" placeholder="请输入验证码">
+              <div class="captcha-img" id="captchaBox" title="点击刷新验证码">A7K2</div>
+              <button class="icon-btn btn-ghost" type="button" id="captchaRefresh" title="刷新验证码" aria-label="刷新验证码" style="height:42px;width:42px;border:1px solid var(--line-strong);border-radius:9px">
+                <i data-icon="refresh"></i>
+              </button>
+            </div>
+            <div class="hint">5 分钟内有效，点击图片可刷新</div>
+          </div>
+
+          <div class="row-between">
+            <label><input type="checkbox" checked> 记住我</label>
+            <a class="text-link" href="#" data-toast="请联系平台管理员重置密码">忘记密码？</a>
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="loginSubmit" type="submit" style="width:100%">登录</button>
+        </form>
+
+        <div class="login-hints">
+          <div><b style="color:var(--ink-2)">演示账号</b></div>
+          <div>管理员：<span class="code-chip">admin</span> / <span class="code-chip">123456</span> · <button class="text-link" type="button" data-fill-account="admin">填入</button></div>
+          <div>运营人员：<span class="code-chip">operator</span> / <span class="code-chip">123456</span> · <button class="text-link" type="button" data-fill-account="operator">填入</button></div>
+          <div style="margin-top:6px;color:var(--faint)">运营人员登录后不显示「系统设置」分组，可直接体验 RBAC 菜单门控。</div>
+        </div>
+
+        <div style="margin-top:26px;text-align:center;font-size:12px;color:var(--faint)">© 2026 辰光 Agent. All rights reserved.</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast-root"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>权限管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="system-permissions" data-crumb="权限管理" data-crumb-parent="系统设置" data-crumb-parent-href="system-permissions.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">权限管理</h1>
+            <p class="page-sub">权限码采用「模块:动作」规范，多词动作用连字符（如 assign-role）。9 个模块共 45 个权限码。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <a class="btn btn-ghost" href="system-roles.html"><i data-icon="shield"></i>角色管理</a>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-perm"><i data-icon="plus"></i>新建权限</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">权限码总数</div><div class="val">45</div></div>
+          <div class="stat"><div class="label">业务模块权限</div><div class="val">32</div></div>
+          <div class="stat"><div class="label">系统管理权限</div><div class="val">13</div></div>
+          <div class="stat"><div class="label">覆盖受保护接口</div><div class="val">72<small>/ 74</small></div></div>
+        </div>
+
+        <div class="panel" data-list style="margin-bottom:0">
+          <div class="table-toolbar">
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">45</span></button>
+              <button class="tab" type="button" data-filter="business">业务模块 <span class="count">32</span></button>
+              <button class="tab" type="button" data-filter="system">系统管理 <span class="count">13</span></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索权限码、名称…" data-search aria-label="搜索权限码">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th style="width:210px">权限码</th>
+                  <th style="min-width:130px">名称</th>
+                  <th>所属模块</th>
+                  <th style="min-width:180px">描述</th>
+                  <th class="right">覆盖接口</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Agent -->
+                <tr data-row data-status="business"><td><span class="code-chip">agent:list</span></td><td class="strong">查看 Agent</td><td>Agent</td><td>查看 Agent 列表、详情与版本</td><td class="right num">3</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">agent:create</span></td><td class="strong">创建 Agent</td><td>Agent</td><td>创建新的 Agent</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">agent:update</span></td><td class="strong">更新 Agent</td><td>Agent</td><td>编辑 Agent 配置</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">agent:delete</span></td><td class="strong">删除 Agent</td><td>Agent</td><td>删除 Agent</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">agent:manage</span></td><td class="strong">启停 Agent</td><td>Agent</td><td>启动、停止 Agent</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">agent:publish</span></td><td class="strong">发布 Agent</td><td>Agent</td><td>发布与回滚 Agent 版本</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- Provider -->
+                <tr data-row data-status="business"><td><span class="code-chip">provider:list</span></td><td class="strong">查看供应商</td><td>供应商</td><td>查看模型供应商列表与详情</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">provider:create</span></td><td class="strong">创建供应商</td><td>供应商</td><td>新建模型供应商接入</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">provider:update</span></td><td class="strong">更新供应商</td><td>供应商</td><td>编辑供应商地址与凭证</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">provider:delete</span></td><td class="strong">删除供应商</td><td>供应商</td><td>删除模型供应商</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">provider:test</span></td><td class="strong">测试供应商连接</td><td>供应商</td><td>测试供应商连通性</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- Model -->
+                <tr data-row data-status="business"><td><span class="code-chip">model:list</span></td><td class="strong">查看模型</td><td>模型</td><td>查看模型列表与详情</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">model:create</span></td><td class="strong">创建模型</td><td>模型</td><td>新增模型接入</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">model:update</span></td><td class="strong">更新模型</td><td>模型</td><td>编辑模型参数与价格</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">model:delete</span></td><td class="strong">删除模型</td><td>模型</td><td>删除模型</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- Prompt -->
+                <tr data-row data-status="business"><td><span class="code-chip">prompt:list</span></td><td class="strong">查看 Prompt</td><td>Prompt</td><td>查看 Prompt 列表、详情与版本</td><td class="right num">3</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">prompt:create</span></td><td class="strong">创建 Prompt</td><td>Prompt</td><td>新建 Prompt 模板</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">prompt:update</span></td><td class="strong">更新 Prompt</td><td>Prompt</td><td>编辑 Prompt 内容与变量</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">prompt:delete</span></td><td class="strong">删除 Prompt</td><td>Prompt</td><td>删除 Prompt 模板</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">prompt:publish</span></td><td class="strong">发布 Prompt</td><td>Prompt</td><td>发布与回滚 Prompt 版本</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- Knowledge -->
+                <tr data-row data-status="business"><td><span class="code-chip">knowledge:list</span></td><td class="strong">查看知识库</td><td>知识库</td><td>查看知识库、文档与分段</td><td class="right num">5</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">knowledge:create</span></td><td class="strong">创建知识库</td><td>知识库</td><td>新建知识库</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">knowledge:update</span></td><td class="strong">更新知识库</td><td>知识库</td><td>编辑知识库、配置与分段</td><td class="right num">3</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">knowledge:delete</span></td><td class="strong">删除知识库资源</td><td>知识库</td><td>删除知识库、文档与分段</td><td class="right num">3</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">knowledge:upload</span></td><td class="strong">上传与重试文档</td><td>知识库</td><td>上传文档、重试解析任务</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">knowledge:test</span></td><td class="strong">检索测试</td><td>知识库</td><td>执行知识库检索测试</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- Tool -->
+                <tr data-row data-status="business"><td><span class="code-chip">tool:list</span></td><td class="strong">查看工具</td><td>工具</td><td>查看工具列表与详情</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">tool:create</span></td><td class="strong">注册工具</td><td>工具</td><td>注册新的工具</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">tool:update</span></td><td class="strong">更新工具</td><td>工具</td><td>编辑工具定义</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">tool:delete</span></td><td class="strong">删除工具</td><td>工具</td><td>删除工具</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">tool:manage</span></td><td class="strong">启停工具</td><td>工具</td><td>启用、禁用工具</td><td class="right num">2</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="business"><td><span class="code-chip">tool:test</span></td><td class="strong">测试工具</td><td>工具</td><td>执行工具调用测试</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- User -->
+                <tr data-row data-status="system"><td><span class="code-chip">user:list</span></td><td class="strong">查看用户</td><td>用户</td><td>查看用户列表、搜索与角色</td><td class="right num">4</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">user:create</span></td><td class="strong">创建用户</td><td>用户</td><td>新建平台用户</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">user:delete</span></td><td class="strong">删除用户</td><td>用户</td><td>删除平台用户</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">user:assign-role</span></td><td class="strong">分配用户角色</td><td>用户</td><td>为用户分配或移除角色</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- Role -->
+                <tr data-row data-status="system"><td><span class="code-chip">role:list</span></td><td class="strong">查看角色</td><td>角色</td><td>查看角色列表、搜索与详情</td><td class="right num">3</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">role:create</span></td><td class="strong">创建角色</td><td>角色</td><td>新建角色</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">role:update</span></td><td class="strong">更新角色</td><td>角色</td><td>编辑角色名称与描述</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">role:delete</span></td><td class="strong">删除角色</td><td>角色</td><td>删除自定义角色</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">role:assign-permission</span></td><td class="strong">分配角色权限</td><td>角色</td><td>为角色分配或移除权限码</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <!-- Permission -->
+                <tr data-row data-status="system"><td><span class="code-chip">permission:list</span></td><td class="strong">查看权限</td><td>权限</td><td>查看权限列表、搜索与详情</td><td class="right num">3</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">permission:create</span></td><td class="strong">创建权限</td><td>权限</td><td>新建权限码</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">permission:update</span></td><td class="strong">更新权限</td><td>权限</td><td>编辑权限码与描述</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-row data-status="system"><td><span class="code-chip">permission:delete</span></td><td class="strong">删除权限</td><td>权限</td><td>删除权限码</td><td class="right num">1</td><td><div class="link-actions"><a href="#" data-toast="原型演示：编辑权限码">编辑</a><a href="#" data-toast="原型演示：删除权限码" data-toast-type="warn">删除</a></div></td></tr>
+                <tr data-empty-row hidden>
+                  <td colspan="6"><div class="empty"><i data-icon="search"></i><div class="empty-title">没有匹配的权限码</div><div>调整关键词或分类后重试。</div></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 45 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">45</b> 条 · 覆盖受保护接口 72 个（另有 2 个白名单接口仅要求登录）</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" aria-label="下一页" disabled><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-perm" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>新建权限码</h3>
+    <p>遵循「模块:动作」命名规范，动作包含多个词时使用连字符。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="field"><label>权限码 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：agent:export"></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：导出 Agent"></div>
+        <div class="field"><label>所属模块</label><select class="select"><option>Agent</option><option>供应商</option><option>模型</option><option>Prompt</option><option>知识库</option><option>工具</option><option>用户</option><option>角色</option><option>权限</option></select></div>
+      </div>
+      <div class="field"><label>描述</label><textarea placeholder="说明该权限码控制的接口范围"></textarea></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="权限码已创建" data-toast-type="ok">创建</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 管理 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="agents" data-crumb="Agent 管理">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Agent 管理</h1>
+            <p class="page-sub">创建、配置并发布智能体，统一管理模型、提示词、知识库与工具的编排。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：导入 Agent 配置（YAML / JSON）"><i data-icon="upload"></i>导入</button>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-agent"><i data-icon="plus"></i>新建 Agent</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">Agent 总数</div><div class="val">12</div></div>
+          <div class="stat"><div class="label">运行中</div><div class="val" style="color:var(--ok-ink)">8<small>个</small></div></div>
+          <div class="stat"><div class="label">近 7 日调用</div><div class="val">45,210</div></div>
+          <div class="stat"><div class="label">平均成功率</div><div class="val">96.4<small>%</small></div></div>
+        </div>
+
+        <div class="panel" data-list>
+          <div class="table-toolbar">
+            <div class="tabs" style="border-bottom:none;margin-bottom:0">
+              <button class="tab active" type="button" data-filter="all">全部 <span class="count">12</span></button>
+              <button class="tab" type="button" data-filter="active">运行中 <span class="count">8</span></button>
+              <button class="tab" type="button" data-filter="draft">草稿 <span class="count">2</span></button>
+              <button class="tab" type="button" data-filter="inactive">已停用 <span class="count">2</span></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索 Agent 名称、描述…" data-search aria-label="搜索 Agent">
+            </div>
+            <select class="select" aria-label="按类型筛选" data-toast="原型演示：类型筛选下拉">
+              <option>全部类型</option>
+              <option>对话型</option>
+              <option>工具型</option>
+              <option>分析型</option>
+              <option>创作型</option>
+              <option>工作流</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="min-width:230px">Agent</th>
+                  <th>类型</th>
+                  <th>状态</th>
+                  <th>模型</th>
+                  <th class="right">成功率</th>
+                  <th class="right">7 日调用</th>
+                  <th>版本</th>
+                  <th>最近更新</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile"><i data-icon="message"></i></span>
+                      <div><div class="strong">智能客服 Agent</div><div class="sub">处理客户咨询与问题解答，7×24 小时在线</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="message"></i>对话型</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">GPT-4</span></td>
+                  <td class="right num">98.5%</td>
+                  <td class="right num">12,847</td>
+                  <td><span class="tag">v1.2</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:30</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile navy"><i data-icon="terminal"></i></span>
+                      <div><div class="strong">代码审查 Agent</div><div class="sub">自动检查代码质量、安全问题与最佳实践</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="terminal"></i>工具型</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">GPT-4</span></td>
+                  <td class="right num">97.1%</td>
+                  <td class="right num">8,234</td>
+                  <td><span class="tag">v2.0</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 11:20</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile teal"><i data-icon="chart"></i></span>
+                      <div><div class="strong">数据分析 Agent</div><div class="sub">对接数据仓库，自然语言生成分析结论</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="chart"></i>分析型</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">GPT-4</span></td>
+                  <td class="right num">95.2%</td>
+                  <td class="right num">5,632</td>
+                  <td><span class="tag">v1.4</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 18:05</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile amber"><i data-icon="sparkles"></i></span>
+                      <div><div class="strong">内容生成 Agent</div><div class="sub">营销文案、产品介绍与社媒内容的生成与润色</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="sparkles"></i>创作型</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">GPT-3.5 Turbo</span></td>
+                  <td class="right num">92.8%</td>
+                  <td class="right num">3,876</td>
+                  <td><span class="tag">v1.6</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 16:42</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile"><i data-icon="mail"></i></span>
+                      <div><div class="strong">邮件处理 Agent</div><div class="sub">自动分类、摘要并转派客服工单邮件</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="layers"></i>工作流</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">GPT-4</span></td>
+                  <td class="right num"><span style="color:var(--warn-ink);font-weight:600">90.4%</span></td>
+                  <td class="right num">2,913</td>
+                  <td><span class="tag">v1.3</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 09:15</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile navy"><i data-icon="globe"></i></span>
+                      <div><div class="strong">翻译助手 Agent</div><div class="sub">多语言互译，支持术语表与语气控制</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="message"></i>对话型</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">GPT-4</span></td>
+                  <td class="right num">99.1%</td>
+                  <td class="right num">4,521</td>
+                  <td><span class="tag">v1.1</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-16 15:30</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile"><i data-icon="clock"></i></span>
+                      <div><div class="strong">任务调度 Agent</div><div class="sub">按规则拆解任务并触发下游 Agent 与工具</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="layers"></i>工作流</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">GPT-3.5 Turbo</span></td>
+                  <td class="right num">96.7%</td>
+                  <td class="right num">1,982</td>
+                  <td><span class="tag">v1.0</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-16 10:12</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="active" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile teal"><i data-icon="file"></i></span>
+                      <div><div class="strong">文档摘要 Agent</div><div class="sub">长文档提炼要点、生成结构化摘要</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="chart"></i>分析型</span></td>
+                  <td><span class="badge ok">运行中</span></td>
+                  <td><span class="code-chip">Claude 3 Sonnet</span></td>
+                  <td class="right num">97.8%</td>
+                  <td class="right num">2,405</td>
+                  <td><span class="tag">v1.5</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-15 17:20</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="draft" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile slate"><i data-icon="message"></i></span>
+                      <div><div class="strong">售后服务 Agent</div><div class="sub">退换货、维修预约与售后回访</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="message"></i>对话型</span></td>
+                  <td><span class="badge slate">草稿</span></td>
+                  <td><span class="code-chip">Claude 3 Opus</span></td>
+                  <td class="right num" style="color:var(--faint)">—</td>
+                  <td class="right num" style="color:var(--faint)">—</td>
+                  <td><span class="tag">v0.3</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-15 14:00</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：已发布草稿 Agent">发布</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="draft" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile slate"><i data-icon="terminal"></i></span>
+                      <div><div class="strong">SQL 查询 Agent</div><div class="sub">自然语言转 SQL，并校验查询安全性</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="terminal"></i>工具型</span></td>
+                  <td><span class="badge slate">草稿</span></td>
+                  <td><span class="code-chip">GPT-4</span></td>
+                  <td class="right num" style="color:var(--faint)">—</td>
+                  <td class="right num" style="color:var(--faint)">—</td>
+                  <td><span class="tag">v0.2</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-14 11:30</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="agent-detail.html">编辑</a>
+                      <a href="#" data-toast="原型演示：已发布草稿 Agent">发布</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="inactive" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile slate"><i data-icon="file"></i></span>
+                      <div><div class="strong">会议纪要 Agent</div><div class="sub">录音转写并生成待办事项与会议纪要</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="chart"></i>分析型</span></td>
+                  <td><span class="badge slate">已停用</span></td>
+                  <td><span class="code-chip">GPT-3.5 Turbo</span></td>
+                  <td class="right num">94.0%</td>
+                  <td class="right num">1,120</td>
+                  <td><span class="tag">v1.0</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-12 09:40</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="#" data-toast="原型演示：已重新启用 Agent">启用</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-row data-status="inactive" data-href="agent-detail.html">
+                  <td>
+                    <div class="name-cell">
+                      <span class="icon-tile slate"><i data-icon="message"></i></span>
+                      <div><div class="strong">知识问答 Agent</div><div class="sub">基于企业知识库的检索增强问答</div></div>
+                    </div>
+                  </td>
+                  <td><span class="type-chip"><i data-icon="message"></i>对话型</span></td>
+                  <td><span class="badge slate">已停用</span></td>
+                  <td><span class="code-chip">Qwen-72B-Chat</span></td>
+                  <td class="right num">93.2%</td>
+                  <td class="right num">864</td>
+                  <td><span class="tag">v1.1</span></td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-10 16:05</td>
+                  <td>
+                    <div class="link-actions">
+                      <a href="agent-detail.html">详情</a>
+                      <a href="#" data-toast="原型演示：已重新启用 Agent">启用</a>
+                      <a href="#" data-toast="原型演示：更多操作菜单">更多</a>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-empty-row hidden>
+                  <td colspan="9">
+                    <div class="empty">
+                      <i data-icon="search"></i>
+                      <div class="empty-title">没有匹配的 Agent</div>
+                      <div>调整关键词或状态筛选后重试。</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span>共 12 条，当前显示 <b data-visible-count style="color:var(--ink);font-family:var(--font-num)">12</b> 条</span>
+            <div class="pages">
+              <button type="button" aria-label="上一页" disabled><i data-icon="chevronLeft"></i></button>
+              <button type="button" class="page-active">1</button>
+              <button type="button" data-toast="原型演示：切换到第 2 页">2</button>
+              <button type="button" aria-label="下一页"><i data-icon="chevronRight"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-foot">辰光 Agent · UI 原型 · 数据为演示 Mock</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 新建 Agent 弹窗 -->
+<div class="dialog-backdrop" id="dialog-create-agent" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title-agent">
+    <h3 id="dlg-title-agent">新建 Agent</h3>
+    <p>填写基础信息后创建草稿，稍后可在详情页完成模型与知识库配置。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="field">
+        <label>Agent 名称 <span class="req">*</span></label>
+        <input class="input" type="text" placeholder="例如：订单查询助手">
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field">
+          <label>类型</label>
+          <select class="select"><option>对话型</option><option>工具型</option><option>分析型</option><option>创作型</option><option>工作流</option></select>
+        </div>
+        <div class="field">
+          <label>默认模型</label>
+          <select class="select"><option>GPT-4</option><option>GPT-4 Turbo</option><option>Claude 3 Opus</option><option>Qwen-72B-Chat</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>描述</label>
+        <textarea placeholder="简要描述这个 Agent 的职责与适用场景"></textarea>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="已创建 Agent 草稿" data-toast-type="ok">创建草稿</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

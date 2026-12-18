@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API 密钥 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="system-apikeys" data-crumb="API 密钥" data-crumb-parent="系统设置" data-crumb-parent-href="system-apikeys.html">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">API 密钥</h1>
+            <p class="page-sub">为外部系统签发调用凭证，按权限范围与限流策略控制访问，支持随时吊销。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：查看 API 调用文档"><i data-icon="scroll"></i>接入文档</button>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-key"><i data-icon="plus"></i>创建 API 密钥</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">密钥总数</div><div class="val">5</div></div>
+          <div class="stat"><div class="label">活跃密钥</div><div class="val" style="color:var(--ok-ink)">4<small>个</small></div></div>
+          <div class="stat"><div class="label">今日调用</div><div class="val">3,240</div></div>
+          <div class="stat"><div class="label">已吊销</div><div class="val" style="color:var(--muted)">1<small>个</small></div></div>
+        </div>
+
+        <div class="panel" style="margin-bottom:16px">
+          <div class="table-toolbar" style="border-bottom:none">
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索密钥名称、前缀…" aria-label="搜索密钥">
+            </div>
+            <select class="select" aria-label="按权限范围筛选"><option>全部权限范围</option><option>全部权限</option><option>只读</option><option>仅 Agent</option></select>
+            <div class="spacer"></div>
+            <span style="font-size:12px;color:var(--muted)">密钥前缀展示，完整密钥仅在创建时显示一次</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th style="min-width:170px">名称</th><th>密钥</th><th>权限范围</th><th>状态</th><th class="right">限流（次/分）</th><th class="right">调用次数</th><th>最近使用</th><th>创建时间</th><th class="right">操作</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="name-cell"><span class="icon-tile sm"><i data-icon="terminal"></i></span><div><div class="strong">生产环境集成</div><div class="sub">创建者 admin</div></div></div></td>
+                  <td><span class="code-chip">sk-cg-prod-••••9f2a</span></td>
+                  <td><span class="badge info no-dot">全部权限</span></td>
+                  <td><span class="badge ok">活跃</span></td>
+                  <td class="right num">600</td>
+                  <td class="right num">128,450</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 14:20</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-09-01</td>
+                  <td><div class="link-actions"><a href="#" data-toast="密钥已复制到剪贴板（仅前缀）" data-toast-type="ok">复制</a><a href="#" data-toast="原型演示：编辑密钥策略">编辑</a><a href="#" data-toast="已吊销密钥：生产环境集成" data-toast-type="warn">吊销</a></div></td>
+                </tr>
+                <tr>
+                  <td><div class="name-cell"><span class="icon-tile sm teal"><i data-icon="message"></i></span><div><div class="strong">客服系统对接</div><div class="sub">创建者 admin</div></div></div></td>
+                  <td><span class="code-chip">sk-cg-cs-••••7b1c</span></td>
+                  <td><span class="badge info no-dot">仅 Agent</span></td>
+                  <td><span class="badge ok">活跃</span></td>
+                  <td class="right num">300</td>
+                  <td class="right num">42,180</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 13:50</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-10-12</td>
+                  <td><div class="link-actions"><a href="#" data-toast="密钥已复制到剪贴板（仅前缀）" data-toast-type="ok">复制</a><a href="#" data-toast="原型演示：编辑密钥策略">编辑</a><a href="#" data-toast="已吊销密钥：客服系统对接" data-toast-type="warn">吊销</a></div></td>
+                </tr>
+                <tr>
+                  <td><div class="name-cell"><span class="icon-tile sm navy"><i data-icon="chart"></i></span><div><div class="strong">数据分析脚本</div><div class="sub">创建者 zhangsan</div></div></div></td>
+                  <td><span class="code-chip">sk-cg-data-••••3d8e</span></td>
+                  <td><span class="badge slate no-dot">只读</span></td>
+                  <td><span class="badge ok">活跃</span></td>
+                  <td class="right num">120</td>
+                  <td class="right num">8,930</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-18 09:12</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-11-03</td>
+                  <td><div class="link-actions"><a href="#" data-toast="密钥已复制到剪贴板（仅前缀）" data-toast-type="ok">复制</a><a href="#" data-toast="原型演示：编辑密钥策略">编辑</a><a href="#" data-toast="已吊销密钥：数据分析脚本" data-toast-type="warn">吊销</a></div></td>
+                </tr>
+                <tr>
+                  <td><div class="name-cell"><span class="icon-tile sm amber"><i data-icon="globe"></i></span><div><div class="strong">移动端应用</div><div class="sub">创建者 admin</div></div></div></td>
+                  <td><span class="code-chip">sk-cg-app-••••c4a7</span></td>
+                  <td><span class="badge slate no-dot">只读</span></td>
+                  <td><span class="badge ok">活跃</span></td>
+                  <td class="right num">200</td>
+                  <td class="right num">6,420</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-12-17 21:05</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-11-20</td>
+                  <td><div class="link-actions"><a href="#" data-toast="密钥已复制到剪贴板（仅前缀）" data-toast-type="ok">复制</a><a href="#" data-toast="原型演示：编辑密钥策略">编辑</a><a href="#" data-toast="已吊销密钥：移动端应用" data-toast-type="warn">吊销</a></div></td>
+                </tr>
+                <tr>
+                  <td><div class="name-cell"><span class="icon-tile sm slate"><i data-icon="flask"></i></span><div><div class="strong">测试环境</div><div class="sub">创建者 lisi</div></div></div></td>
+                  <td><span class="code-chip">sk-cg-test-••••e90b</span></td>
+                  <td><span class="badge slate no-dot">只读</span></td>
+                  <td><span class="badge slate">已吊销</span></td>
+                  <td class="right num">60</td>
+                  <td class="right num">—</td>
+                  <td class="num" style="color:var(--faint);font-size:12.5px">2026-12-01 10:00</td>
+                  <td class="num" style="color:var(--muted);font-size:12.5px">2026-08-15</td>
+                  <td><div class="link-actions"><a href="#" data-toast="原型演示：已删除吊销记录" data-toast-type="warn">删除</a></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="note info">
+          <i data-icon="lock"></i>
+          <span><b>安全提示：</b>API 密钥等同于账号凭证，请勿提交到代码仓库；生产环境建议按最小权限原则分配「只读」或「仅 Agent」范围，并设置合理限流。</span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-key" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>创建 API 密钥</h3>
+    <p>创建成功后完整密钥只展示一次，请立即妥善保存。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="field"><label>名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：报表系统对接"></div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+        <div class="field"><label>权限范围</label><select class="select"><option>只读</option><option>仅 Agent</option><option>全部权限</option></select></div>
+        <div class="field"><label>限流（次/分）</label><input class="input" type="text" value="120"></div>
+      </div>
+      <div class="field"><label>过期时间</label><select class="select"><option>90 天后过期</option><option>30 天后过期</option><option>永不过期</option></select></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="密钥已创建：sk-cg-••••a1b2（请立即保存）" data-toast-type="ok">创建密钥</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>

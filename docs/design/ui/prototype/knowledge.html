@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库 · 辰光 Agent</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-page="knowledge" data-crumb="知识库">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="content">
+      <div class="page">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">知识库</h1>
+            <p class="page-sub">管理 RAG 知识库：上传文档、自动分段与向量化，并在检索测试中验证召回效果。</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="head-actions">
+            <button class="btn btn-ghost" type="button" data-toast="原型演示：刷新知识库索引状态"><i data-icon="refresh"></i>刷新状态</button>
+            <button class="btn btn-primary" type="button" data-open="dialog-create-kb"><i data-icon="plus"></i>新建知识库</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat"><div class="label">知识库数量</div><div class="val">5<small>/ 20</small></div></div>
+          <div class="stat"><div class="label">文档总数</div><div class="val">669</div></div>
+          <div class="stat"><div class="label">分段 / 向量</div><div class="val">13,657</div></div>
+          <div class="stat"><div class="label">占用存储</div><div class="val">1.02<small>GB</small></div></div>
+        </div>
+
+        <div class="panel" style="margin-bottom:18px">
+          <div class="table-toolbar" style="border-bottom:none">
+            <div class="search-wrap">
+              <i data-icon="search"></i>
+              <input class="input input-search" type="search" placeholder="搜索知识库名称、描述…" aria-label="搜索知识库">
+            </div>
+            <div class="seg" role="tablist" aria-label="状态筛选">
+              <button type="button" class="on">全部</button>
+              <button type="button" data-toast="原型演示：筛选就绪状态">就绪</button>
+              <button type="button" data-toast="原型演示：筛选索引中状态">索引中</button>
+            </div>
+            <div class="spacer"></div>
+            <span style="font-size:12.5px;color:var(--muted)">默认 Embedding：<span class="code-chip">text-embedding-3-large</span></span>
+          </div>
+        </div>
+
+        <div class="kb-grid">
+          <article class="kb-card">
+            <div class="kb-top">
+              <div class="kb-name"><span class="icon-tile"><i data-icon="database"></i></span>产品文档知识库</div>
+              <span class="badge ok">就绪</span>
+            </div>
+            <div class="kb-desc">包含所有产品相关的技术文档、用户手册与 API 文档</div>
+            <div class="kb-stats">
+              <div class="kb-stat"><div class="v">156</div><div class="l">文档</div></div>
+              <div class="kb-stat"><div class="v">3,420</div><div class="l">分段</div></div>
+              <div class="kb-stat"><div class="v">3,420</div><div class="l">向量</div></div>
+              <div class="kb-stat"><div class="v">245.6<span style="font-size:10px">MB</span></div><div class="l">存储</div></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:10px">关联 Agent <b style="color:var(--ink)">3</b> 个 · 最近更新 <span class="num">2026-12-18 12:00</span></div>
+            <div class="kb-foot">
+              <a class="btn btn-soft btn-sm" href="knowledge-detail.html">进入管理</a>
+              <a class="btn btn-ghost btn-sm" href="knowledge-detail.html">检索测试</a>
+              <div class="spacer"></div>
+              <a class="text-link" href="#" data-toast="原型演示：更多操作">更多</a>
+            </div>
+          </article>
+
+          <article class="kb-card">
+            <div class="kb-top">
+              <div class="kb-name"><span class="icon-tile teal"><i data-icon="message"></i></span>客服问答库</div>
+              <span class="badge ok">就绪</span>
+            </div>
+            <div class="kb-desc">客户常见问题及标准答案，用于客服 Agent 快速响应</div>
+            <div class="kb-stats">
+              <div class="kb-stat"><div class="v">89</div><div class="l">文档</div></div>
+              <div class="kb-stat"><div class="v">1,567</div><div class="l">分段</div></div>
+              <div class="kb-stat"><div class="v">1,567</div><div class="l">向量</div></div>
+              <div class="kb-stat"><div class="v">128.3<span style="font-size:10px">MB</span></div><div class="l">存储</div></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:10px">关联 Agent <b style="color:var(--ink)">2</b> 个 · 最近更新 <span class="num">2026-12-17 09:45</span></div>
+            <div class="kb-foot">
+              <a class="btn btn-soft btn-sm" href="knowledge-detail.html">进入管理</a>
+              <a class="btn btn-ghost btn-sm" href="knowledge-detail.html">检索测试</a>
+              <div class="spacer"></div>
+              <a class="text-link" href="#" data-toast="原型演示：更多操作">更多</a>
+            </div>
+          </article>
+
+          <article class="kb-card">
+            <div class="kb-top">
+              <div class="kb-name"><span class="icon-tile navy"><i data-icon="wrench"></i></span>技术支持知识库</div>
+              <span class="badge ok">就绪</span>
+            </div>
+            <div class="kb-desc">技术故障排查、解决方案和最佳实践文档</div>
+            <div class="kb-stats">
+              <div class="kb-stat"><div class="v">234</div><div class="l">文档</div></div>
+              <div class="kb-stat"><div class="v">5,678</div><div class="l">分段</div></div>
+              <div class="kb-stat"><div class="v">5,678</div><div class="l">向量</div></div>
+              <div class="kb-stat"><div class="v">412.8<span style="font-size:10px">MB</span></div><div class="l">存储</div></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:10px">关联 Agent <b style="color:var(--ink)">4</b> 个 · 最近更新 <span class="num">2026-12-16 16:30</span></div>
+            <div class="kb-foot">
+              <a class="btn btn-soft btn-sm" href="knowledge-detail.html">进入管理</a>
+              <a class="btn btn-ghost btn-sm" href="knowledge-detail.html">检索测试</a>
+              <div class="spacer"></div>
+              <a class="text-link" href="#" data-toast="原型演示：更多操作">更多</a>
+            </div>
+          </article>
+
+          <article class="kb-card">
+            <div class="kb-top">
+              <div class="kb-name"><span class="icon-tile amber"><i data-icon="tag"></i></span>销售话术库</div>
+              <span class="badge ok">就绪</span>
+            </div>
+            <div class="kb-desc">销售场景话术、产品介绍和案例分享</div>
+            <div class="kb-stats">
+              <div class="kb-stat"><div class="v">67</div><div class="l">文档</div></div>
+              <div class="kb-stat"><div class="v">892</div><div class="l">分段</div></div>
+              <div class="kb-stat"><div class="v">892</div><div class="l">向量</div></div>
+              <div class="kb-stat"><div class="v">76.4<span style="font-size:10px">MB</span></div><div class="l">存储</div></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:10px">关联 Agent <b style="color:var(--ink)">1</b> 个 · 最近更新 <span class="num">2026-12-15 13:15</span></div>
+            <div class="kb-foot">
+              <a class="btn btn-soft btn-sm" href="knowledge-detail.html">进入管理</a>
+              <a class="btn btn-ghost btn-sm" href="knowledge-detail.html">检索测试</a>
+              <div class="spacer"></div>
+              <a class="text-link" href="#" data-toast="原型演示：更多操作">更多</a>
+            </div>
+          </article>
+
+          <article class="kb-card">
+            <div class="kb-top">
+              <div class="kb-name"><span class="icon-tile navy"><i data-icon="scroll"></i></span>法律法规库</div>
+              <span class="badge ok">就绪</span>
+            </div>
+            <div class="kb-desc">相关行业法律法规、合规要求和政策文件</div>
+            <div class="kb-stats">
+              <div class="kb-stat"><div class="v">123</div><div class="l">文档</div></div>
+              <div class="kb-stat"><div class="v">2,100</div><div class="l">分段</div></div>
+              <div class="kb-stat"><div class="v">2,100</div><div class="l">向量</div></div>
+              <div class="kb-stat"><div class="v">180.0<span style="font-size:10px">MB</span></div><div class="l">存储</div></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:10px">关联 Agent <b style="color:var(--ink)">2</b> 个 · 最近更新 <span class="num">2026-12-14 10:05</span></div>
+            <div class="kb-foot">
+              <a class="btn btn-soft btn-sm" href="knowledge-detail.html">进入管理</a>
+              <a class="btn btn-ghost btn-sm" href="knowledge-detail.html">检索测试</a>
+              <div class="spacer"></div>
+              <a class="text-link" href="#" data-toast="原型演示：更多操作">更多</a>
+            </div>
+          </article>
+
+          <button type="button" class="kb-card" style="border-style:dashed;align-items:center;justify-content:center;text-align:center;min-height:260px;gap:8px;color:var(--muted);background:var(--surface-2)" data-open="dialog-create-kb">
+            <span class="icon-tile" style="width:42px;height:42px"><i data-icon="plus"></i></span>
+            <span style="font-size:13.5px;font-weight:600;color:var(--ink-2)">新建知识库</span>
+            <span style="font-size:12px">上传文档，自动完成分段与向量化</span>
+          </button>
+        </div>
+
+        <div class="page-foot">辰光 Agent · 知识库模块 · 数据为演示 Mock</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="dialog-backdrop" id="dialog-create-kb" hidden>
+  <div class="dialog" role="dialog" aria-modal="true">
+    <h3>新建知识库</h3>
+    <p>创建后即可上传文档并配置分段与检索策略。</p>
+    <div class="form-grid" style="margin-top:16px;grid-template-columns:1fr">
+      <div class="field"><label>知识库名称 <span class="req">*</span></label><input class="input" type="text" placeholder="例如：产品手册 2026"></div>
+      <div class="field"><label>描述</label><textarea placeholder="说明该知识库的内容范围与适用场景"></textarea></div>
+      <div class="field">
+        <label>Embedding 模型</label>
+        <select class="select"><option>text-embedding-3-large</option><option>text-embedding-ada-002</option><option>bge-large-zh-v1.5</option></select>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" data-close data-toast="知识库已创建，可开始上传文档" data-toast-type="ok">创建</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
